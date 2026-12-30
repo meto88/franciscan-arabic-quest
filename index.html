@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>واحة الحروف • مراجعة اللغة العربية للصف الأول الابتدائي</title>
+  <meta name="description" content="موقع تدريبي تفاعلي لمادة اللغة العربية للصف الأول الابتدائي بمدرسة الفرنسيسكان بقصر النيل — يشمل كل دروس الكتاب والقصص والأناشيد والأساليب والمقاطع الصوتية والامتحان الشامل." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --teal-deep: #0b4a4d;
+      --teal-mid: #116b6e;
+      --teal-soft: #e6f4f3;
+      --gold: #c98a12;
+      --gold-bright: #e9b44c;
+      --gold-soft: #fcf4df;
+      --coral: #c8553d;
+      --coral-soft: #fbece8;
+      --sand-bg: #f6f0e4;
+      --paper: #fffdf8;
+      --ink: #1e2d2e;
+      --ink-muted: #526869;
+      --border-warm: #e5d8c1;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, system-ui, sans-serif;
+      color: var(--ink);
+      background-color: var(--sand-bg);
+      background-image:
+        radial-gradient(circle at 88% 8%, rgba(233, 180, 76, 0.16) 0%, transparent 32%),
+        radial-gradient(circle at 12% 18%, rgba(17, 107, 110, 0.11) 0%, transparent 38%),
+        radial-gradient(circle at 80% 90%, rgba(200, 85, 61, 0.08) 0%, transparent 36%),
+        radial-gradient(rgba(17, 107, 110, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+      min-height: 100vh;
+    }
+
+    .font-arabic-lg { font-size: 1.45rem; line-height: 2.05; letter-spacing: 0.01em; }
+    .paper-card {
+      background: var(--paper);
+      border: 1.5px solid var(--border-warm);
+      box-shadow: 0 12px 30px -18px rgba(11, 74, 77, 0.25), 0 2px 6px rgba(120, 88, 40, 0.06);
+    }
+
+    .oasis-arch {
+      border-radius: 26px 26px 18px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-pill {
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+    .nav-pill.active {
+      background: var(--teal-deep);
+      color: #fffdf8;
+      box-shadow: 0 6px 16px -8px rgba(11, 74, 77, 0.6);
+    }
+    .nav-pill:not(.active):hover {
+      background: rgba(17, 107, 110, 0.09);
+      color: var(--teal-deep);
+    }
+
+    .choice-tile {
+      background: #ffffff;
+      border: 2px solid #dfd3bc;
+      color: var(--ink);
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .choice-tile:hover:not(:disabled) {
+      border-color: var(--teal-mid);
+      background: #f0f9f8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -10px rgba(11, 74, 77, 0.28);
+    }
+    .choice-tile.ok {
+      border-color: #15803d !important;
+      background: #edf9f0 !important;
+      color: #14532d !important;
+    }
+    .choice-tile.no {
+      border-color: #be123c !important;
+      background: #fff1f2 !important;
+      color: #881337 !important;
+    }
+    .choice-tile.dim { opacity: 0.5; }
+
+    .btn-primary-oasis {
+      background: linear-gradient(135deg, var(--teal-mid), var(--teal-deep));
+      color: #fffdf8;
+      box-shadow: 0 8px 18px -10px rgba(11, 74, 77, 0.65);
+      transition: transform 0.14s ease, filter 0.14s ease;
+      cursor: pointer;
+    }
+    .btn-primary-oasis:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-primary-oasis:active:not(:disabled) { transform: scale(0.98); }
+    .btn-primary-oasis:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e0a532, #b8790b);
+      color: #fffdf8;
+      box-shadow: 0 8px 18px -10px rgba(184, 121, 11, 0.55);
+      transition: transform 0.14s ease, filter 0.14s ease;
+      cursor: pointer;
+    }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .btn-soft {
+      background: #fff;
+      border: 1.5px solid var(--border-warm);
+      color: var(--teal-deep);
+      transition: all 0.14s ease;
+      cursor: pointer;
+    }
+    .btn-soft:hover:not(:disabled) { background: var(--gold-soft); border-color: var(--gold-bright); }
+
+    .token-chip {
+      background: #fffdf8;
+      border: 2px solid #d5c5a8;
+      color: var(--ink);
+      transition: all 0.14s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .token-chip:hover:not(:disabled) { border-color: var(--teal-mid); background: var(--teal-soft); }
+    .token-chip.used { opacity: 0.28; pointer-events: none; transform: scale(0.93); }
+
+    .arabic-lines {
+      background-color: #fffef9;
+      background-image:
+        linear-gradient(to bottom, transparent 48px, rgba(17, 107, 110, 0.22) 48px, rgba(17, 107, 110, 0.22) 50px, transparent 50px),
+        linear-gradient(to bottom, transparent 92px, rgba(200, 85, 61, 0.26) 92px, rgba(200, 85, 61, 0.26) 93.5px, transparent 93.5px),
+        linear-gradient(to bottom, transparent 136px, rgba(17, 107, 110, 0.18) 136px, rgba(17, 107, 110, 0.18) 138px, transparent 138px);
+      background-size: 100% 180px;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-in { animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(6px); }
+      50% { transform: translateX(-6px); }
+      75% { transform: translateX(4px); }
+    }
+    .anim-shake { animation: gentleShake 0.34s ease; }
+
+    @keyframes lanternGlow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(233,180,76,0)); }
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 10px rgba(233,180,76,0.55)); }
+    }
+    .lantern-glow { animation: lanternGlow 2.8s ease-in-out infinite; }
+
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-[#dfd3bc] bg-[#fffdf8]/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <button id="hdr-home" class="flex items-center gap-2.5 text-right min-w-0 cursor-pointer">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center shrink-0 text-xl sm:text-2xl" style="background: linear-gradient(135deg,#0b4a4d,#1a7a75); color:#fce8a6;">
+          🌙
+        </div>
+        <div class="min-w-0">
+          <div class="font-black text-base sm:text-lg text-[#0b4a4d] leading-tight truncate">واحة الحروف</div>
+          <div class="text-xs font-bold text-[#9c6f18] leading-tight truncate">الصف الأول الابتدائي • الفرنسيسكان</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 bg-[#fcf4df] border border-[#e9d29a] px-3 py-1.5 rounded-full">
+          <span class="text-base lantern-glow">🪔</span>
+          <span id="hdr-lanterns" class="font-black text-sm text-[#8a5d08] tabular-nums">0</span>
+          <span class="hidden sm:inline text-xs font-bold text-[#a87b23]">/ 54</span>
+        </div>
+        <button id="btn-voice" class="btn-soft w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-base" title="تشغيل / إيقاف القراءة الصوتية">🔊</button>
+        <button id="btn-sfx" class="btn-soft w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-base" title="تشغيل / إيقاف أصوات الكاليمبا">🎶</button>
+      </div>
+    </div>
+
+    <!-- Fresh Horizontal Navigation Ribbon (Different from English app!) -->
+    <div id="top-nav-wrap" class="max-w-6xl mx-auto px-3 sm:px-6 pb-2.5">
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap">
+        <button data-tab="home" class="nav-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold">🗺️ خريطة الدروس</button>
+        <button data-tab="library" class="nav-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold">📚 مكتبة القصص والأناشيد</button>
+        <button data-tab="board" class="nav-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold">✍️ سبورة الخط</button>
+        <button data-tab="badges" class="nav-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold">🏅 لوحة الأوسمة</button>
+        <button id="nav-exam-btn" class="nav-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-[#c8553d] bg-[#fbece8] border border-[#f0c9bf]">📝 الامتحان الشامل</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-16"></main>
+  <div id="modal-root"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // =========================================================================
+    // 1. NEW WARM ACOUSTIC SOUND ENGINE (Kalimba / Oud Plucked Harmonics)
+    //    Completely distinct scale, timbre & envelopes from the English app!
+    // =========================================================================
+    let sfxOn = true;
+    let voiceOn = true;
+    let audioCtx = null;
+
+    function ctxAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    // Plucked wooden marimba/kalimba note with soft harmonic decay
+    function pluck(freq, delay = 0, gainPeak = 0.14, decay = 0.36) {
+      if (!sfxOn) return;
+      const ctx = ctxAudio();
+      if (!ctx) return;
+      const t = ctx.currentTime + delay;
+
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const g = ctx.createGain();
+
+      osc1.type = "sine";
+      osc1.frequency.setValueAtTime(freq, t);
+      osc2.type = "triangle";
+      osc2.frequency.setValueAtTime(freq * 2, t); // warm octave shimmer
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1400, t);
+      filter.frequency.exponentialRampToValueAtTime(420, t + decay);
+
+      const subGain = ctx.createGain();
+      subGain.gain.setValueAtTime(0.22, t);
+
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(gainPeak, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0008, t + decay);
+
+      osc1.connect(filter);
+      osc2.connect(subGain);
+      subGain.connect(filter);
+      filter.connect(g);
+      g.connect(ctx.destination);
+
+      osc1.start(t);
+      osc2.start(t);
+      osc1.stop(t + decay + 0.04);
+      osc2.stop(t + decay + 0.04);
+    }
+
+    // Soft wooden tap for clicks
+    function sfxTap() { pluck(293.66, 0, 0.07, 0.09); }
+
+    // Warm Arabic-inspired cheerful ascending pluck (D4 - F#4 - A4 - D5)
+    function sfxGood() {
+      pluck(293.66, 0, 0.11, 0.28);
+      pluck(369.99, 0.07, 0.12, 0.3);
+      pluck(440.00, 0.14, 0.13, 0.35);
+    }
+
+    // Gentle muted low frame-drum thud on retry (never harsh!)
+    function sfxTry() {
+      pluck(196.00, 0, 0.13, 0.2);
+      pluck(174.61, 0.09, 0.10, 0.24);
+    }
+
+    // Celebratory oud/harp arpeggio
+    function sfxCelebrate() {
+      [293.66, 369.99, 440.00, 554.37, 587.33, 739.99].forEach((f, i) => {
+        pluck(f, i * 0.085, 0.11, i === 5 ? 0.65 : 0.38);
+      });
+    }
+
+    // Arabic Text-to-Speech (prefers ar-EG / ar-SA)
+    function speakAr(text, rate = 0.85, force = false) {
+      if (!force && !voiceOn) return;
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(String(text));
+        u.lang = "ar-EG";
+        u.rate = rate;
+        u.pitch = 1.02;
+        const voices = window.speechSynthesis.getVoices();
+        const v = voices.find(x => /^ar-EG/i.test(x.lang)) || voices.find(x => /^ar/i.test(x.lang));
+        if (v) u.voice = v;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 2. GOLDEN LANTERN PETALS CELEBRATION (Distinct from square confetti!)
+    // =========================================================================
+    const pCanvas = document.getElementById("petals-canvas");
+    const pCtx = pCanvas.getContext("2d");
+    let petals = [];
+    let pAnim = null;
+
+    function launchPetals(n = 55) {
+      pCanvas.width = window.innerWidth;
+      pCanvas.height = window.innerHeight;
+      const palette = ["#e9b44c", "#148f8a", "#c8553d", "#f6d78a", "#0f5156"];
+      for (let i = 0; i < n; i++) {
+        petals.push({
+          x: Math.random() * pCanvas.width,
+          y: -20 - Math.random() * 140,
+          r: 5 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: 1.8 + Math.random() * 2.8,
+          a: Math.random() * Math.PI * 2,
+          va: (Math.random() - 0.5) * 0.08,
+          c: palette[i % palette.length],
+          life: 160 + Math.random() * 60
+        });
+      }
+      if (!pAnim) tickPetals();
+    }
+
+    function tickPetals() {
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      petals = petals.filter(p => p.life > 0 && p.y < pCanvas.height + 30);
+      for (const p of petals) {
+        p.x += p.vx + Math.sin(p.a) * 0.7;
+        p.y += p.vy;
+        p.a += p.va;
+        p.life--;
+        pCtx.save();
+        pCtx.translate(p.x, p.y);
+        pCtx.rotate(p.a);
+        pCtx.globalAlpha = Math.min(1, p.life / 40);
+        pCtx.fillStyle = p.c;
+        pCtx.beginPath();
+        // Diamond / 4-point oasis star petal
+        pCtx.moveTo(0, -p.r);
+        pCtx.quadraticCurveTo(p.r * 0.55, 0, 0, p.r);
+        pCtx.quadraticCurveTo(-p.r * 0.55, 0, 0, -p.r);
+        pCtx.fill();
+        pCtx.restore();
+      }
+      if (petals.length) pAnim = requestAnimationFrame(tickPetals);
+      else { pAnim = null; pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height); }
+    }
+
+    // =========================================================================
+    // 3. OFFICIAL TEXTBOOK STORIES & SONGS LIBRARY
+    // =========================================================================
+    const LIBRARY_STORIES = [
+      {
+        id: "st1",
+        unit: "الوحدة الأولى • أسرتي",
+        title: "أُحِبُّ أُسْرَتِي",
+        emoji: "👨‍👩‍👧‍👦",
+        badge: "قصة القارئ الصغير (ص ٤٢)",
+        lines: [
+          "أَنَا أُحِبُّ أَبِي.",
+          "أَنَا أُحِبُّ أُمِّي.",
+          "أَنَا أُحِبُّ أَخِي وَأُخْتِي.",
+          "أَنَا أُحِبُّ جَدِّي وَجَدَّتِي.",
+          "أَنَا أُحِبُّ أُسْرَتِي."
+        ],
+        keyWords: ["أسرتي", "أنا", "و", "ي"]
+      },
+      {
+        id: "st2",
+        unit: "الوحدة الثانية • حيواناتي",
+        title: "مَاذَا تَأْكُلُ؟",
+        emoji: "🦁",
+        badge: "قصة القارئ الصغير (ص ٧٧)",
+        lines: [
+          "سَأَلَ الْكَلْبُ الدُّبَّ: مَاذَا تَأْكُلُ؟ رَدَّ الدُّبُّ: السَّمَكَ.",
+          "سَأَلَ الدُّبُّ الْجَمَلَ: مَاذَا تَأْكُلُ؟ رَدَّ الْجَمَلُ: الْخَسَّ.",
+          "سَأَلَ الْجَمَلُ الْفَرَسَ: مَاذَا تَأْكُلُ؟ رَدَّ الْفَرَسُ: السُّكَّرَ.",
+          "سَأَلَ الْفَرَسُ الْفَأْرَ: مَاذَا تَأْكُلُ؟ رَدَّ الْفَأْرُ: الْجُبْنَ.",
+          "سَأَلَ الْفَأْرُ الْأَسَدَ: مَاذَا تَأْكُلُ؟ رَدَّ الْأَسَدُ: الْفَأْرَ."
+        ],
+        keyWords: ["ماذا", "ال"]
+      },
+      {
+        id: "st3",
+        unit: "الوحدة الثالثة • أجزاء جسمي",
+        title: "هَذَا جِسْمِي",
+        emoji: "👀",
+        badge: "قصة القارئ الصغير (ص ١١٤)",
+        lines: [
+          "قَالَ الْمُعَلِّمُ: أَمْسِكِ الْقَلَمَ؛ لِتَرْسُمَ جِسْمَكَ.",
+          "قَالَتْ فَرَحُ: هَذَا أَنْفِي يَشُمُّ الْوَرْدَ.",
+          "قَالَ عُمَرُ: هَذِهِ عَيْنِي تَقْرَأُ الْكُتُبَ.",
+          "قَالَتْ وَعْدُ: هَذَا فَمِي يَأْكُلُ الْعَسَلَ.",
+          "قَالَ أَحْمَدُ: هَذِهِ قَدَمِي تَقِفُ فَوْقَ الْعُشْبِ.",
+          "قَالَتْ مَلَكُ: هَذِهِ يَدِي تَكْتُبُ اسْمِي.",
+          "قَالَ الْمُعَلِّمُ: أَحْسَنْتُمْ."
+        ],
+        keyWords: ["قال", "قالت", "هذا", "هذه"]
+      },
+      {
+        id: "st4",
+        unit: "الوحدة الرابعة • مدرستي",
+        title: "هَذِهِ مَدْرَسَتِي",
+        emoji: "🏫",
+        badge: "قصة القارئ الصغير (ص ١٣٩)",
+        lines: [
+          "هَذَا فَصْلِي.. أَتَعَلَّمُ فِي الْفَصْلِ أَنْ أَقْرَأَ وَأَكْتُبَ.",
+          "وَهَذَا هُوَ الْمَلْعَبُ.. أَلْعَبُ فِي الْمَلْعَبِ وَأَتَمَرَّنُ.",
+          "هَذِهِ مُعَلِّمَتِي هِنْدُ، أُحِبُّ مُعَلِّمَتِي.. وَأَنْتَبِهُ إِلَى شَرْحِ الدَّرْسِ.",
+          "هَذِهِ سُنْدُسُ.. أَنَا أُحِبُّ سُنْدُسَ وَهِيَ تُحِبُّنِي.",
+          "أُحِبُّ مَدْرَسَتِي وَفَصْلِي وَمُعَلِّمَتِي.",
+          "مَدْرَسَتِي مِثْلُ بَيْتِي."
+        ],
+        keyWords: ["هو", "هي", "في", "إلى"]
+      }
+    ];
+
+    const LIBRARY_SONGS = [
+      {
+        id: "sg1",
+        title: "نشيد: أُسْرَتِي",
+        unit: "الوحدة ١ (ص ١٦)",
+        lines: ["أُمِّي أُمِّي نُورُ الْقَلْبِ", "وَأَبِي عِنْدِي رَمْزُ الْحُبِّ", "وَأَخِي الْغَالِي دَوْمًا قُرْبِي", "احْفَظْهُمْ دَوْمًا يَا رَبِّي"]
+      },
+      {
+        id: "sg2",
+        title: "نشيد: لَوْحَتِي الْجَدِيدَةُ",
+        unit: "الوحدة ٢ (ص ٤٧)",
+        lines: ["سَأَرْسُمُ الْأُسُودَ وَالْفِيلَ وَالْقُرُودَ", "وَأَرْنَبًا وَقِطًّا وَثَعْلَبًا وَبَطًّا", "وَبُلْبُلًا وَنَسْرًا وَبُومَةً وَصَقْرَا", "فَلَوْحَتِي الْجَدِيدَةُ عَنْ غَابَةٍ سَعِيدَةٍ"]
+      },
+      {
+        id: "sg3",
+        title: "نشيد: أُحِبُّ جِسْمِي",
+        unit: "الوحدة ٣ (ص ٨٤)",
+        lines: ["أُبْصِرُ بِالْعَيْنَيْنِ طَيْرًا فِي السَّمَاءِ", "أَسْمَعُ بِالْأُذُنَيْنِ صَوْتَ الْأَصْدِقَاءِ", "وَأَسِيرُ بِالْقَدَمَيْنِ وَأَجْرِي فِي الْفِنَاءِ", "وَفَوْقَ رَأْسِي شَعْرٌ لِرَأْسِي كَالْغِطَاءِ"]
+      },
+      {
+        id: "sg4",
+        title: "نشيد: أُحِبُّ مَدْرَسَتِي",
+        unit: "الوحدة ٤ (ص ١١٩)",
+        lines: ["أَنَا تِلْمِيذٌ فِي مَدْرَسَتِي", "وَمَعِي قَلَمِي فِي مِقْلَمَتِي", "أَكْتُبُ حَرْفًا أَرْسُمُ شَمْسًا", "وَأُرَدِّدُ خَلْفَ مُعَلِّمَتِي"]
+      }
+    ];
+
+    // =========================================================================
+    // 4. COMPLETE ARABIC CURRICULUM: 6 UNITS × 3 LEVELS = 18 LEVELS
+    //    Built from the official textbook + photo-2.jpg + 9-12-2026 PDF
+    // =========================================================================
+    const UNITS = [
+      {
+        id: "u1",
+        num: "١",
+        title: "حروف الوحدات الأربع",
+        subtitle: "كل الحروف الـ ٢٨ المتصلة والمنفصلة وأصواتها",
+        icon: "أ",
+        accent: "#116b6e",
+        soft: "#e6f4f3",
+        levels: [
+          {
+            id: "u1l1",
+            title: "أسرتي وحيواناتي",
+            desc: "حروف الوحدة ١ و٢ وشكل الحرف المتصل",
+            tag: "تقييم ١و٢",
+            questions: [
+              { type: "mcq", id: "a_u1_1", prompt: "أي كلمة تبدأ بحرف مختلف؟", options: ["أَسَد", "أُمّ", "إِبْرِيق", "بِنْت"], answer: "بِنْت", explain: "كلمات (أسد، أم، إبريق) تبدأ بحرف الألف، أما (بنت) فتبدأ بحرف الباء!" },
+              { type: "mcq", id: "a_u1_2", prompt: "أي كلمة تبدأ بحرف مختلف؟", options: ["تُوت", "تَاج", "تِمْسَاح", "ثِمَار"], answer: "ثِمَار", explain: "كلمة (ثمار) تبدأ بحرف الثاء (ث)، وباقي الكلمات تبدأ بالتاء (ت)." },
+              { type: "mcq", id: "a_u1_3", prompt: "أي كلمة تبدأ بحرف مختلف؟", options: ["خُبْز", "حُوت", "حَلْوَى", "حِصَان"], answer: "خُبْز", explain: "كلمة (خبز) تبدأ بحرف الخاء (خ)، والباقي يبدأ بالحاء (ح)." },
+              { type: "mcq", id: "a_u1_4", prompt: "اختر الحرف الأول المظبوط بالشكل لصورة 🐪 (جمل):", icon: "🐪", options: ["جَ", "حَ", "دُ", "أَ"], answer: "جَ", explain: "جَمَل يبدأ بحرف الجيم المفتوح (جَ)." },
+              { type: "mcq", id: "a_u1_5", prompt: "اختر الحرف الأول المظبوط بالشكل لصورة 👃 (أنف):", icon: "👃", options: ["جَ", "أَ", "حَ", "بَ"], answer: "أَ", explain: "أَنْف يبدأ بحرف الألف المفتوح (أَ)." },
+              { type: "mcq", id: "a_u1_6", prompt: "اختر الحرف الأول المظبوط بالشكل لصورة 🐻 (دب):", icon: "🐻", options: ["دُ", "حَ", "جَ", "تُ"], answer: "دُ", explain: "دُب يبدأ بحرف الدال المضموم (دُ)." },
+              { type: "mcq", id: "a_u1_7", prompt: "اختر الحرف الأول لصورة 🍋 (ليمون):", icon: "🍋", options: ["سَ", "لَ", "رِ", "فِ"], answer: "لَ", explain: "لَيْمون يبدأ بحرف اللام المفتوح (لَ)." },
+              { type: "mcq", id: "a_u1_8", prompt: "اختر الحرف الأول لصورة 🐟 (سمكة):", icon: "🐟", options: ["سَ", "كُ", "لَ", "فِ"], answer: "سَ", explain: "سَمَكة تبدأ بحرف السين المفتوح (سَ)." },
+              { type: "mcq", id: "a_u1_9", prompt: "اختر الحرف الأول لصورة 🦋 (فراشة):", icon: "🦋", options: ["فَ", "قَ", "سُ", "نَ"], answer: "فَ", explain: "فَراشة تبدأ بحرف الفاء المفتوح (فَ)." },
+              { type: "mcq", id: "a_u1_10", prompt: "اختر الحرف الأول لصورة 🐅 (نمر):", icon: "🐅", options: ["مَ", "لَ", "نَ", "رَ"], answer: "نَ", explain: "نَمِر يبدأ بحرف النون المفتوح (نَ)." }
+            ]
+          },
+          {
+            id: "u1l2",
+            title: "جسمي ومدرستي (وحدة ٣ و٤)",
+            desc: "حروف ي – ع – ش – و – هـ – ذ – ظ – ز – ط – ص – ض – ث – غ",
+            tag: "هام للامتحان",
+            questions: [
+              { type: "mcq", id: "a_u1b_1", prompt: "اختر الحرف المختلف في المجموعة (ع):", options: ["عـ", "ـع", "ض"], answer: "ض", explain: "الحرف المختلف هو (ض)، والباقي أشكال حرف العين (ع)." },
+              { type: "mcq", id: "a_u1b_2", prompt: "اختر الحرف المختلف في المجموعة (ش):", options: ["شـ", "ث", "ـش"], answer: "ث", explain: "الحرف المختلف هو (ث)، والباقي أشكال حرف الشين (ش)." },
+              { type: "mcq", id: "a_u1b_3", prompt: "أكمل الحرف الناقص لكلمة: (.....ـيْن) 👁️", icon: "👁️", options: ["عَ", "غَ", "يَ", "هـ"], answer: "عَ", explain: "عَيْن تبدأ بحرف العين المفتوح (عَ)." },
+              { type: "mcq", id: "a_u1b_4", prompt: "أكمل الحرف الناقص لكلمة: (وَجْـ.....) 👦", icon: "👦", options: ["ـه", "ـع", "ـذ", "ـط"], answer: "ـه", explain: "وَجْه ينتهي بحرف الهاء (ـه)." },
+              { type: "mcq", id: "a_u1b_5", prompt: "أكمل الحرف الناقص لكلمة: (.....ـلْعَب) ⚽", icon: "⚽", options: ["مَ", "نَ", "لَ", "بَ"], answer: "مَ", explain: "مَلْعَب يبدأ بحرف الميم المفتوح (مَ)." },
+              { type: "mcq", id: "a_u1b_6", prompt: "أكمل الحرف الناقص لكلمة: (.....ـد) ✋", icon: "✋", options: ["يَ", "بَ", "تَ", "نَ"], answer: "يَ", explain: "يَد تبدأ بحرف الياء المفتوح (يَ)." },
+              { type: "mcq", id: "a_u1b_7", prompt: "أي صورة بها صوت حرف (هـ)؟", options: ["🎁 هَدِيَّة", "🐒 قِرْد", "🪵 خَشَب"], answer: "🎁 هَدِيَّة", explain: "كلمة (هَدِيَّة) تبدأ بحرف الهاء (هـ)!" },
+              { type: "mcq", id: "a_u1b_8", prompt: "أي صورة بها صوت حرف (ظ)؟", options: ["✉️ ظَرْف", "🦊 ثَعْلَب", "🦁 أَسَد"], answer: "✉️ ظَرْف", explain: "كلمة (ظَرْف) تبدأ بحرف الظاء (ظ)!" },
+              { type: "mcq", id: "a_u1b_9", prompt: "اختر الحرف الأول لصورة 🦊 (ثعلب):", icon: "🦊", options: ["ثَ", "سَ", "شَ", "زَ"], answer: "ثَ", explain: "ثَعْلَب يبدأ بحرف الثاء المفتوح (ثَ)." },
+              { type: "mcq", id: "a_u1b_10", prompt: "اختر الحرف الأول لصورة 🧃 (عصير):", icon: "🧃", options: ["ص", "عَ", "غَ", "طَ"], answer: "عَ", explain: "عَصِير يبدأ بحرف العين (عَ) وبه حرف الصاد في الوسط." },
+              { type: "mcq", id: "a_u1b_11", prompt: "اختر الصوت الأول لصورة 📦 (صندوق):", icon: "📦", options: ["صُ", "ضُ", "سُ", "زُ"], answer: "صُ", explain: "صُنْدوق يبدأ بحرف الصاد المضموم (صُ)." },
+              { type: "mcq", id: "a_u1b_12", prompt: "اختر الصوت الأول لصورة 🐦‍⬛ (غراب):", icon: "🐦‍⬛", options: ["غُ", "عُ", "ضُ", "طُ"], answer: "غُ", explain: "غُرَاب يبدأ بحرف الغين المضموم (غُ)." }
+            ]
+          },
+          {
+            id: "u1l3",
+            title: "اكتب اسم الصورة",
+            desc: "كوّن الكلمة بالحروف حسب الصورة (من المرجع ص٦)",
+            tag: "تحدي",
+            questions: [
+              { type: "spell", id: "a_u1s_1", prompt: "انظر إلى الصورة وركّب الاسم:", icon: "🌳", answer: "شجرة", hint: "تبدأ بحرف الشين وتنتهي بتاء مربوطة", explain: "ش - ج - ر - ة ← شجرة!" },
+              { type: "spell", id: "a_u1s_2", prompt: "انظر إلى الصورة وركّب الاسم:", icon: "🐺", answer: "ذئب", hint: "يبدأ بحرف الذال (3 حروف)", explain: "ذ - ئ - ب ← ذئب!" },
+              { type: "spell", id: "a_u1s_3", prompt: "انظر إلى الصورة وركّب الاسم:", icon: "🍇", answer: "عنب", hint: "فاكهة لذيذة تبدأ بالعين", explain: "ع - ن - ب ← عنب!" },
+              { type: "spell", id: "a_u1s_4", prompt: "انظر إلى الصورة وركّب الاسم:", icon: "👦", answer: "ولد", hint: "يبدأ بحرف الواو (3 حروف)", explain: "و - ل - د ← ولد!" },
+              { type: "spell", id: "a_u1s_5", prompt: "انظر إلى الصورة وركّب الاسم:", icon: "🥛", answer: "لبن", hint: "نشربه كل صباح (يبدأ باللام)", explain: "ل - ب - ن ← لبن!" },
+              { type: "spell", id: "a_u1s_6", prompt: "انظر إلى الصورة وركّب الاسم:", icon: "👶", answer: "طفل", hint: "يبدأ بحرف الطاء (3 حروف)", explain: "ط - ف - ل ← طفل!" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "u2",
+        num: "٢",
+        title: "المد بأنواعه والممدود",
+        subtitle: "مد بالألف – مد بالياء – مد بالواو + الحرف الممدود",
+        icon: "آ",
+        accent: "#c98a12",
+        soft: "#fcf4df",
+        helper: "madd",
+        levels: [
+          {
+            id: "u2l1",
+            title: "ما نوع المد؟",
+            desc: "كل كلمات المراجعة (ص١ وص٥)",
+            tag: "اختيار",
+            questions: [
+              { type: "mcq", id: "a_u2_1", prompt: "ما نوع المد في كلمة:", word: "كُوب", options: ["مد بالألف", "مد بالياء", "مد بالواو", "لا يوجد مد"], answer: "مد بالواو", explain: "في كلمة (كُوب) واو قبلها ضمة على الكاف ← مد بالواو، والممدود (ك)." },
+              { type: "mcq", id: "a_u2_2", prompt: "ما نوع المد في كلمة:", word: "عُصْفُور", options: ["مد بالألف", "مد بالياء", "مد بالواو"], answer: "مد بالواو", explain: "مد بالواو والحرف الممدود هو الفاء (ف)." },
+              { type: "mcq", id: "a_u2_3", prompt: "ما نوع المد في كلمة:", word: "بُومَة", options: ["مد بالألف", "مد بالياء", "مد بالواو"], answer: "مد بالواو", explain: "مد بالواو والحرف الممدود هو الباء (ب)." },
+              { type: "mcq", id: "a_u2_4", prompt: "ما نوع المد في كلمة:", word: "كَبِير", options: ["مد بالألف", "مد بالياء", "مد بالواو"], answer: "مد بالياء", explain: "ياء قبلها كسرة على الباء ← مد بالياء، والممدود (ب)." },
+              { type: "mcq", id: "a_u2_5", prompt: "ما نوع المد في كلمة:", word: "حَمَامَة", options: ["مد بالألف", "مد بالياء", "مد بالواو"], answer: "مد بالألف", explain: "ألف قبلها فتحة على الميم ← مد بالألف، والممدود (م)." },
+              { type: "mcq", id: "a_u2_6", prompt: "ما نوع المد في كلمة:", word: "طَبِيبَة", options: ["مد بالألف", "مد بالياء", "مد بالواو"], answer: "مد بالياء", explain: "مد بالياء والحرف الممدود هو الباء (ب)." },
+              { type: "mcq", id: "a_u2_7", prompt: "ما نوع المد في كلمة:", word: "أَشْجَار", options: ["مد بالألف", "مد بالياء", "مد بالواو", "لا يوجد مد"], answer: "مد بالألف", explain: "مد بالألف والحرف الممدود هو الجيم (ج)." },
+              { type: "mcq", id: "a_u2_8", prompt: "ما نوع المد في كلمة:", word: "طُيُور", options: ["مد بالألف", "مد بالياء", "مد بالواو", "لا يوجد مد"], answer: "مد بالواو", explain: "مد بالواو والحرف الممدود هو الياء (ي)." },
+              { type: "mcq", id: "a_u2_9", prompt: "ما نوع المد في كلمة:", word: "بِطِّيخ", options: ["مد بالألف", "مد بالياء", "مد بالواو", "لا يوجد مد"], answer: "مد بالياء", explain: "مد بالياء والحرف الممدود هو الطاء (ط)." },
+              { type: "mcq", id: "a_u2_10", prompt: "ما نوع المد في كلمة:", word: "أَبِي", options: ["مد بالألف", "مد بالياء", "مد بالواو"], answer: "مد بالياء", explain: "مد بالياء والحرف الممدود هو الباء (ب)." }
+            ]
+          },
+          {
+            id: "u2l2",
+            title: "صائد الحرف الممدود",
+            desc: "حدّد الحرف الذي قبل حرف المد!",
+            tag: "تركيز",
+            questions: [
+              { type: "mcq", id: "a_u2m_1", prompt: "ما هو الحرف الممدود في كلمة:", word: "صَابُون", options: ["ص (مد بالألف)", "ب (مد بالواو)", "الاثنين معاً!"], answer: "الاثنين معاً!", explain: "كلمة (صابون) فيها مدّان: مد بالألف (الممدود ص) ومد بالواو (الممدود ب)!" },
+              { type: "mcq", id: "a_u2m_2", prompt: "ما هو الحرف الممدود في كلمة:", word: "فَرْحَانَة", options: ["ف", "ر", "ح", "ن"], answer: "ح", explain: "الألف تلي الحاء المفتوحة ← الحرف الممدود هو (ح)." },
+              { type: "mcq", id: "a_u2m_3", prompt: "ما هو الحرف الممدود في كلمة:", word: "مَلَابِس", options: ["م", "ل", "ب", "س"], answer: "ل", explain: "مد بالألف بعد اللام ← الحرف الممدود (ل)." },
+              { type: "mcq", id: "a_u2m_4", prompt: "ما هو الحرف الممدود في كلمة:", word: "كُرَّاسَة", options: ["ك", "ر", "س", "ة"], answer: "ر", explain: "مد بالألف بعد الراء ← الحرف الممدود (ر)." },
+              { type: "mcq", id: "a_u2m_5", prompt: "ما هو الحرف الممدود في كلمة:", word: "بَنَات", options: ["ب", "ن", "ت"], answer: "ن", explain: "مد بالألف بعد النون ← الحرف الممدود (ن)." },
+              { type: "mcq", id: "a_u2m_6", prompt: "ما هو الحرف الممدود (مد بالياء) في كلمة:", word: "طَبِيبَات", options: ["ط", "ب", "ت"], answer: "ب", explain: "مد بالياء ممدوده (ب)، وفيها أيضاً مد بالألف ممدوده (ب)!" },
+              { type: "mcq", id: "a_u2m_7", prompt: "ما هو الحرف الممدود في كلمة:", word: "حَيَوَان", options: ["ح", "ي", "و", "ن"], answer: "و", explain: "مد بالألف بعد الواو ← الحرف الممدود (و)." },
+              { type: "mcq", id: "a_u2m_8", prompt: "ما هو الحرف الممدود في كلمة:", word: "تُوت", options: ["ت", "و"], answer: "ت", explain: "مد بالواو بعد التاء المضمومة ← الحرف الممدود (ت)." }
+            ]
+          },
+          {
+            id: "u2l3",
+            title: "صح وغلط + استخرج",
+            desc: "أسئلة الفهم من المرجع (ص١)",
+            tag: "√ أو ×",
+            questions: [
+              { type: "tf", id: "a_u2t_1", prompt: "اقرأ وضَع (√) أو (×):", word: "كلمة (صندوق) بها مد بالألف.", answer: false, explain: "خطأ × — كلمة (صندوق) بها مد بالواو وليس مد بالألف." },
+              { type: "tf", id: "a_u2t_2", prompt: "اقرأ وضَع (√) أو (×):", word: "كلمة (حَوْض) بها مد بالواو.", answer: false, explain: "خطأ × — الواو هنا ساكنة وقبلها فتحة، فلا يوجد مد!" },
+              { type: "tf", id: "a_u2t_3", prompt: "اقرأ وضَع (√) أو (×):", word: "كلمة (صَفْرَاء) بها مد بالألف.", answer: true, explain: "صح √ — الألف بعد الراء المفتوحة مد بالألف." },
+              { type: "tf", id: "a_u2t_4", prompt: "اقرأ وضَع (√) أو (×):", word: "كلمة (مِصْر) بها حرف ساكن.", answer: true, explain: "صح √ — حرف الصاد (صْ) عليه سكون." },
+              { type: "tf", id: "a_u2t_5", prompt: "اقرأ وضَع (√) أو (×):", word: "كلمة (ذِرَاع) حركة حرف (ر) هي الكسرة.", answer: false, explain: "خطأ × — حركة الراء الفتحة (رَ) لأن بعدها مد بالألف." },
+              { type: "mcq", id: "a_u2e_1", prompt: "من المجموعة (طَبيب – ثَمَرَة – تُوت – ثِيرَان – إِشَارَة): كلمة بها مد بالألف:", options: ["طَبِيب", "تُوت", "إِشَارَة"], answer: "إِشَارَة", explain: "(إشارة) و(ثيران) بهما مد بالألف! هنا إشارة ممدودها (ش)." },
+              { type: "mcq", id: "a_u2e_2", prompt: "من نفس المجموعة: كلمة بها ألف مكسورة (إِ):", options: ["ثَمَرَة", "إِشَارَة", "تُوت"], answer: "إِشَارَة", explain: "(إِشارة) تبدأ بألف مكسورة (إِ)." },
+              { type: "mcq", id: "a_u2e_3", prompt: "من نفس المجموعة: كلمة بها (ثَ) مفتوحة:", options: ["ثِيرَان", "ثَمَرَة", "طَبِيب"], answer: "ثَمَرَة", explain: "(ثَمَرة) تبدأ بـ (ثَ) مفتوحة، أما (ثِيران) فـ (ثِ) مكسورة." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "u3",
+        num: "٣",
+        title: "المذكر والمؤنث وياء الملكية",
+        subtitle: "تمييز المذكر والمؤنث، التحويل، وياء المتكلم",
+        icon: "ة",
+        accent: "#c8553d",
+        soft: "#fbece8",
+        levels: [
+          {
+            id: "u3l1",
+            title: "مذكر أم مؤنث؟",
+            desc: "كل كلمات المرجع (ص٢)",
+            tag: "تصنيف",
+            questions: [
+              { type: "mcq", id: "a_u3_1", prompt: "صنّف الكلمة التالية:", word: "أَسَد", icon: "🦁", options: ["مذكر", "مؤنث"], answer: "مذكر", explain: "(أسد) اسم مذكر." },
+              { type: "mcq", id: "a_u3_2", prompt: "صنّف الكلمة التالية:", word: "زَرَافَة", icon: "🦒", options: ["مذكر", "مؤنث"], answer: "مؤنث", explain: "(زرافة) تنتهي بتاء مربوطة ← مؤنث." },
+              { type: "mcq", id: "a_u3_3", prompt: "صنّف الكلمة التالية:", word: "حَمَامَة", icon: "🕊️", options: ["مذكر", "مؤنث"], answer: "مؤنث", explain: "(حمامة) اسم مؤنث." },
+              { type: "mcq", id: "a_u3_4", prompt: "صنّف الكلمة التالية:", word: "حِصَان", icon: "🐴", options: ["مذكر", "مؤنث"], answer: "مذكر", explain: "(حصان) اسم مذكر." },
+              { type: "mcq", id: "a_u3_5", prompt: "صنّف الكلمة التالية:", word: "قِطَّة", icon: "🐱", options: ["مذكر", "مؤنث"], answer: "مؤنث", explain: "(قطة) اسم مؤنث." },
+              { type: "mcq", id: "a_u3_6", prompt: "صنّف الكلمة التالية:", word: "كِتَاب", icon: "📘", options: ["مذكر", "مؤنث"], answer: "مذكر", explain: "(كتاب) اسم مذكر." },
+              { type: "mcq", id: "a_u3_7", prompt: "صنّف الكلمة التالية:", word: "فِيل", icon: "🐘", options: ["مذكر", "مؤنث"], answer: "مذكر", explain: "(فيل) اسم مذكر." },
+              { type: "mcq", id: "a_u3_8", prompt: "صنّف الكلمة التالية:", word: "مَدْرَسَة", icon: "🏫", options: ["مذكر", "مؤنث"], answer: "مؤنث", explain: "(مدرسة) اسم مؤنث." },
+              { type: "mcq", id: "a_u3_9", prompt: "صنّف الكلمة التالية:", word: "شَارِع", icon: "🛣️", options: ["مذكر", "مؤنث"], answer: "مذكر", explain: "(شارع) اسم مذكر." },
+              { type: "mcq", id: "a_u3_10", prompt: "صنّف الكلمة التالية:", word: "نَحْلَة", icon: "🐝", options: ["مذكر", "مؤنث"], answer: "مؤنث", explain: "(نحلة) اسم مؤنث." }
+            ]
+          },
+          {
+            id: "u3l2",
+            title: "حوّل من المذكر للمؤنث",
+            desc: "نضيف التاء المربوطة (ة) مثل تلميذ ← تلميذة",
+            tag: "تحويل",
+            questions: [
+              { type: "mcq", id: "a_u3c_1", prompt: "حوّل للمؤنث: جَمِيل ←", options: ["جَمِيلَة", "جَمِيلِي", "جَمِيلَات"], answer: "جَمِيلَة", explain: "نضيف التاء المربوطة: جَمِيل ← جَمِيلَة." },
+              { type: "mcq", id: "a_u3c_2", prompt: "حوّل للمؤنث: كَبِير ←", options: ["كَبِيرَة", "كَبِيرُ", "كَبِيرَ"], answer: "كَبِيرَة", explain: "كَبِير ← كَبِيرَة." },
+              { type: "mcq", id: "a_u3c_3", prompt: "حوّل للمؤنث: عُصْفُور ←", options: ["عُصْفُورَة", "عَصَافِير", "عُصْفُورِي"], answer: "عُصْفُورَة", explain: "عُصْفُور ← عُصْفُورَة." },
+              { type: "mcq", id: "a_u3c_4", prompt: "حوّل للمؤنث: أَمِير ←", options: ["أَمِيرِي", "أَمِيرَة", "أُمَرَاء"], answer: "أَمِيرَة", explain: "أَمِير ← أَمِيرَة." },
+              { type: "mcq", id: "a_u3c_5", prompt: "حوّل للمؤنث: مَرِيض ←", options: ["مَرِيضَة", "مَرْضَى", "مَرِيضِي"], answer: "مَرِيضَة", explain: "مَرِيض ← مَرِيضَة." },
+              { type: "mcq", id: "a_u3c_6", prompt: "حوّل للمؤنث: طَالِب ←", options: ["طُلَّاب", "طَالِبِي", "طَالِبَة"], answer: "طَالِبَة", explain: "طَالِب ← طَالِبَة." },
+              { type: "mcq", id: "a_u3c_7", prompt: "حوّل للمؤنث: مُعَلِّم ←", options: ["مُعَلِّمَة", "مُعَلِّمِي", "مُعَلِّمُون"], answer: "مُعَلِّمَة", explain: "مُعَلِّم ← مُعَلِّمَة." },
+              { type: "mcq", id: "a_u3c_8", prompt: "حوّل للمؤنث: مُهَنْدِس ←", options: ["مُهَنْدِسَة", "مُهَنْدِسُون", "هَنْدَسَة"], answer: "مُهَنْدِسَة", explain: "مُهَنْدِس ← مُهَنْدِسَة." }
+            ]
+          },
+          {
+            id: "u3l3",
+            title: "ياء الملكية السحرية",
+            desc: "أضف ياء الملكية وميّزها (ص٣)",
+            tag: "ياء الملكية",
+            questions: [
+              { type: "mcq", id: "a_u3y_1", prompt: "أضف ياء الملكية لكلمة: مَدْرَسَة", options: ["مَدْرَسَتِي", "مَدْرَسَي", "مَدْرَسَةٌ"], answer: "مَدْرَسَتِي", explain: "التاء المربوطة (ة) تصبح مفتوحة (ت) عند إضافة ياء الملكية ← مَدْرَسَتِي!" },
+              { type: "mcq", id: "a_u3y_2", prompt: "أضف ياء الملكية لكلمة: طَبَق", options: ["طَبَقِي", "طَبَقَتِي", "أَطْبَاق"], answer: "طَبَقِي", explain: "طَبَق ← طَبَقِي!" },
+              { type: "mcq", id: "a_u3y_3", prompt: "أضف ياء الملكية لكلمة: أُسْرَة", options: ["أُسْرَتِي", "أُسْرَي", "أَسَارِي"], answer: "أُسْرَتِي", explain: "أُسْرَة ← أُسْرَتِي!" },
+              { type: "mcq", id: "a_u3y_4", prompt: "أضف ياء الملكية لكلمة: حِذَاء", options: ["حِذَائِي", "حِذَاي", "حِذَاتِي"], answer: "حِذَائِي", explain: "حِذَاء ← حِذَائِي (نكتب الهمزة على نبرة)!" },
+              { type: "mcq", id: "a_u3y_5", prompt: "أضف ياء الملكية لكلمة: وَرْدَة", options: ["وَرْدَتِي", "وَرْدِي", "وُرُود"], answer: "وَرْدَتِي", explain: "وَرْدَة ← وَرْدَتِي!" },
+              { type: "tf", id: "a_u3y_6", prompt: "هل الكلمة بها ياء ملكية؟ (√ / ×)", word: "كلمة: يَحْمِي", answer: false, explain: "خطأ × — (يحمي) فعل، وليست ياء ملكية!" },
+              { type: "tf", id: "a_u3y_7", prompt: "هل الكلمة بها ياء ملكية؟ (√ / ×)", word: "كلمة: مَلَابِسِي", answer: true, explain: "صح √ — ملابسي يعني ملابس خاصة بي!" },
+              { type: "tf", id: "a_u3y_8", prompt: "هل الكلمة بها ياء ملكية؟ (√ / ×)", word: "كلمة: يَمْشِي", answer: false, explain: "خطأ × — (يمشي) فعل، وليست ياء ملكية." },
+              { type: "tf", id: "a_u3y_9", prompt: "هل الكلمة بها ياء ملكية؟ (√ / ×)", word: "كلمة: قَمِيصِي", answer: true, explain: "صح √ — قميصي (قميص خاص بي)." },
+              { type: "tf", id: "a_u3y_10", prompt: "هل الكلمة بها ياء ملكية؟ (√ / ×)", word: "كلمة: هُدَى", answer: false, explain: "خطأ × — (هدى) اسم ينتهي بألف لينة (ى)، وليست ياء ملكية." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "u4",
+        num: "٤",
+        title: "أسماء الإشارة والضمائر",
+        subtitle: "هذا/هذه/هؤلاء + أنا/نحن + هو/هي + أنتَ/أنتِ",
+        icon: "◈",
+        accent: "#2e6f95",
+        soft: "#eaf3f8",
+        helper: "ishara",
+        levels: [
+          {
+            id: "u4l1",
+            title: "أسماء الإشارة",
+            desc: "هذا – هذه – هؤلاء (المرجع ص٣ و٥ و٦)",
+            tag: "١٢+ سؤال",
+            questions: [
+              { type: "mcq", id: "a_u4i_1", prompt: "ضع اسم الإشارة المناسب:", word: "..... تَلَامِيذ.", options: ["هذا", "هذه", "هؤلاء"], answer: "هؤلاء", explain: "تلاميذ جمع عاقل ← نستخدم (هؤلاء)." },
+              { type: "mcq", id: "a_u4i_2", prompt: "ضع اسم الإشارة المناسب:", word: "..... مُعَلِّمَات.", options: ["هذا", "هذه", "هؤلاء"], answer: "هؤلاء", explain: "معلمات جمع عاقل ← (هؤلاء)." },
+              { type: "mcq", id: "a_u4i_3", prompt: "ضع اسم الإشارة المناسب:", word: "..... عُمَّال.", options: ["هذا", "هذه", "هؤلاء"], answer: "هؤلاء", explain: "عمال جمع عاقل ← (هؤلاء)." },
+              { type: "mcq", id: "a_u4i_4", prompt: "ضع اسم الإشارة المناسب:", word: "..... جُنْدِي.", options: ["هذا", "هذه", "هؤلاء"], answer: "هذا", explain: "جندي مفرد مذكر ← (هذا)." },
+              { type: "mcq", id: "a_u4i_5", prompt: "ضع اسم الإشارة المناسب:", word: "..... نَمْل.", options: ["هذا", "هذه", "هؤلاء"], answer: "هذه", explain: "نمل جمع غير عاقل ← نستخدم معه دائماً (هذه)!" },
+              { type: "mcq", id: "a_u4i_6", prompt: "ضع اسم الإشارة المناسب:", word: "..... حَدَائِق.", options: ["هذا", "هذه", "هؤلاء"], answer: "هذه", explain: "حدائق جمع غير عاقل ← (هذه)." },
+              { type: "mcq", id: "a_u4i_7", prompt: "ضع اسم الإشارة المناسب:", word: "..... زَرَافَة.", options: ["هذا", "هذه", "هؤلاء"], answer: "هذه", explain: "زرافة مفرد مؤنث ← (هذه)." },
+              { type: "mcq", id: "a_u4i_8", prompt: "ضع اسم الإشارة المناسب:", word: "..... نَحْل.", options: ["هذا", "هذه", "هؤلاء"], answer: "هذه", explain: "نحل جمع غير عاقل ← (هذه)." },
+              { type: "mcq", id: "a_u4i_9", prompt: "ضع اسم الإشارة المناسب:", word: "..... أَقْفَاص.", options: ["هذا", "هذه", "هؤلاء"], answer: "هذه", explain: "أقفاص جمع غير عاقل ← (هذه)." },
+              { type: "mcq", id: "a_u4i_10", prompt: "ضع اسم الإشارة المناسب:", word: "..... مُخْتَرِعَة.", options: ["هذا", "هذه", "هؤلاء"], answer: "هذه", explain: "مخترعة مفرد مؤنث ← (هذه)." },
+              { type: "mcq", id: "a_u4i_11", prompt: "ضع اسم الإشارة المناسب:", word: "..... دَرَّاجَة.", options: ["هذا", "هذه", "هؤلاء"], answer: "هذه", explain: "دراجة مفرد مؤنث ← (هذه)." },
+              { type: "mcq", id: "a_u4i_12", prompt: "ضع اسم الإشارة المناسب:", word: "..... أَرَانِب.", options: ["هذا", "هذه", "هؤلاء"], answer: "هذه", explain: "أرانب جمع غير عاقل ← (هذه)." },
+              { type: "mcq", id: "a_u4i_13", prompt: "ضع اسم الإشارة المناسب:", word: "..... أَزْهَار جَمِيلَة.", options: ["هذا", "هذه", "هؤلاء", "أنا"], answer: "هذه", explain: "أزهار جمع غير عاقل ← (هذه)." }
+            ]
+          },
+          {
+            id: "u4l2",
+            title: "المتكلم والغائب",
+            desc: "أنا – نحن  |  هو – هي (المرجع ص٤)",
+            tag: "ضمائر",
+            questions: [
+              { type: "mcq", id: "a_u4p_1", prompt: "اختر (أنا – نحن):", word: "..... أَمِير.", options: ["أنا", "نحن"], answer: "أنا", explain: "أمير مفرد يتكلم عن نفسه ← (أنا)." },
+              { type: "mcq", id: "a_u4p_2", prompt: "اختر (أنا – نحن):", word: "..... تَلَامِيذ.", options: ["أنا", "نحن"], answer: "نحن", explain: "تلاميذ جمع ← (نحن)." },
+              { type: "mcq", id: "a_u4p_3", prompt: "اختر (أنا – نحن):", word: "..... نَكْتُبُ الدَّرْسَ.", options: ["أنا", "نحن"], answer: "نحن", explain: "الفعل يبدأ بـ (ن) للجمع ← (نحن)." },
+              { type: "mcq", id: "a_u4p_4", prompt: "اختر (أنا – نحن):", word: "..... طَبِيبَات.", options: ["أنا", "نحن"], answer: "نحن", explain: "طبيبات جمع مؤنث ← (نحن)." },
+              { type: "mcq", id: "a_u4p_5", prompt: "اختر (أنا – نحن):", word: "..... أَذْهَبُ إِلَى الْمَدْرَسَةِ.", options: ["أنا", "نحن"], answer: "أنا", explain: "الفعل يبدأ بـ (أ) للمفرد ← (أنا)." },
+              { type: "mcq", id: "a_u4p_6", prompt: "اختر (هو – هي):", word: "..... يُحِبُّ أُمَّهُ وَأَبَاهُ.", options: ["هو", "هي"], answer: "هو", explain: "مذكر غائب ← (هو يحب)." },
+              { type: "mcq", id: "a_u4p_7", prompt: "اختر (هو – هي):", word: "..... يُسَاعِدُ وَالِدَهُ.", options: ["هو", "هي"], answer: "هو", explain: "مذكر غائب ← (هو يساعد)." },
+              { type: "mcq", id: "a_u4p_8", prompt: "اختر (هو – هي):", word: "..... تَرْسُمُ اللَّوْحَةَ.", options: ["هو", "هي"], answer: "هي", explain: "مؤنث غائب ← (هي ترسم)." },
+              { type: "mcq", id: "a_u4p_9", prompt: "اختر (هو – هي):", word: "..... تِلْمِيذَةٌ مُجْتَهِدَةٌ.", options: ["هو", "هي"], answer: "هي", explain: "تلميذة مؤنث ← (هي)." },
+              { type: "mcq", id: "a_u4p_10", prompt: "اختر (هو – هي):", word: "..... لَاعِبَةٌ مَاهِرَةٌ.", options: ["هو", "هي"], answer: "هي", explain: "لاعبة مؤنث ← (هي)." }
+            ]
+          },
+          {
+            id: "u4l3",
+            title: "تحدي (أنا–نحن–أنتَ–أنتِ)",
+            desc: "انتبه للفتحة والكسرة في أنتَ وأنتِ!",
+            tag: "تحدي الضمائر",
+            questions: [
+              { type: "mcq", id: "a_u4k_1", prompt: "اختر الضمير المناسب:", word: "..... أُحِبُّ أُمِّي.", options: ["أَنَا", "نَحْنُ", "أَنْتَ", "أَنْتِ"], answer: "أَنَا", explain: "أَنَا أُحِبُّ أُمِّي." },
+              { type: "mcq", id: "a_u4k_2", prompt: "اختر الضمير المناسب:", word: "..... تِلْمِيذَةٌ مُتَفَوِّقَةٌ.", options: ["أَنَا", "نَحْنُ", "أَنْتَ", "أَنْتِ"], answer: "أَنْتِ", explain: "تلميذة مفرد مؤنث ← (أَنْتِ) بكسرة تحت التاء!" },
+              { type: "mcq", id: "a_u4k_3", prompt: "اختر الضمير المناسب:", word: "..... جُنْدِيٌّ تَحْمِي الْوَطَنَ.", options: ["أَنَا", "نَحْنُ", "أَنْتَ", "أَنْتِ"], answer: "أَنْتَ", explain: "جندي مفرد مذكر ← (أَنْتَ) بفتحة فوق التاء!" },
+              { type: "mcq", id: "a_u4k_4", prompt: "اختر الضمير المناسب:", word: "..... طَبِيبٌ تُعَالِجُ الْمَرِيضَ.", options: ["أَنَا", "نَحْنُ", "أَنْتَ", "أَنْتِ"], answer: "أَنْتَ", explain: "طبيب مفرد مذكر ← (أَنْتَ)." },
+              { type: "mcq", id: "a_u4k_5", prompt: "اختر الضمير المناسب:", word: "..... صَدِيقَةٌ مُخْلِصَةٌ.", options: ["أَنَا", "نَحْنُ", "أَنْتَ", "أَنْتِ"], answer: "أَنْتِ", explain: "صديقة مفرد مؤنث ← (أَنْتِ)." },
+              { type: "mcq", id: "a_u4k_6", prompt: "اختر الضمير المناسب:", word: "..... نَلْعَبُ الْكُرَةَ.", options: ["أَنَا", "نَحْنُ", "أَنْتَ", "أَنْتِ"], answer: "نَحْنُ", explain: "جمع ← (نَحْنُ)." },
+              { type: "mcq", id: "a_u4k_7", prompt: "اختر الضمير المناسب:", word: "..... فَلَّاحَاتٌ نَشِيطَاتٌ.", options: ["أَنَا", "نَحْنُ", "أَنْتَ", "أَنْتِ"], answer: "نَحْنُ", explain: "جمع مؤنث ← (نَحْنُ)." },
+              { type: "mcq", id: "a_u4k_8", prompt: "اختر الضمير المناسب:", word: "..... لَاعِبُونَ مُجْتَهِدُونَ.", options: ["أَنَا", "نَحْنُ", "أَنْتَ", "أَنْتِ"], answer: "نَحْنُ", explain: "جمع مذكر ← (نَحْنُ)." },
+              { type: "mcq", id: "a_u4k_9", prompt: "اختر الضمير المناسب:", word: "..... نَشْرَبُ اللَّبَنَ كُلَّ صَبَاحٍ.", options: ["أَنَا", "نَحْنُ", "أَنْتَ", "أَنْتِ"], answer: "نَحْنُ", explain: "(نشرب) للجمع ← (نَحْنُ)." },
+              { type: "mcq", id: "a_u4k_10", prompt: "اختر الضمير المناسب:", word: "..... أَجْلِسُ فِي الْفَصْلِ.", options: ["أَنَا", "نَحْنُ", "هُوَ", "هِيَ"], answer: "أَنَا", explain: "(أجلس) للمتكلم المفرد ← (أَنَا)." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "u5",
+        num: "٥",
+        title: "قصص الكتاب والأناشيد",
+        subtitle: "أحب أسرتي – ماذا تأكل – هذا جسمي – هذه مدرستي",
+        icon: "📖",
+        accent: "#5b4b8a",
+        soft: "#f0edf8",
+        levels: [
+          {
+            id: "u5l1",
+            title: "أحب أسرتي & ماذا تأكل؟",
+            desc: "الوحدة ١ و٢ من الكتاب المدرسي",
+            tag: "قصتان",
+            questions: [
+              { type: "mcq", id: "a_u5a_1", prompt: "من قصة (ماذا تأكل؟): مَاذَا يَأْكُلُ الدُّبُّ؟", icon: "🐻", options: ["السَّمَكَ", "الْخَسَّ", "الْجُبْنَ"], answer: "السَّمَكَ", explain: "رَدَّ الدُّبُّ: السَّمَكَ!" },
+              { type: "mcq", id: "a_u5a_2", prompt: "من قصة (ماذا تأكل؟): مَاذَا يَأْكُلُ الْجَمَلُ؟", icon: "🐪", options: ["السُّكَّرَ", "الْخَسَّ", "السَّمَكَ"], answer: "الْخَسَّ", explain: "رَدَّ الْجَمَلُ: الْخَسَّ!" },
+              { type: "mcq", id: "a_u5a_3", prompt: "من قصة (ماذا تأكل؟): مَاذَا يَأْكُلُ الْفَرَسُ؟", icon: "🐴", options: ["الْخَسَّ", "السُّكَّرَ", "الْجُبْنَ"], answer: "السُّكَّرَ", explain: "رَدَّ الْفَرَسُ: السُّكَّرَ!" },
+              { type: "mcq", id: "a_u5a_4", prompt: "من قصة (ماذا تأكل؟): مَاذَا يَأْكُلُ الْفَأْرُ؟", icon: "🐭", options: ["الْجُبْنَ", "السَّمَكَ", "السُّكَّرَ"], answer: "الْجُبْنَ", explain: "رَدَّ الْفَأْرُ: الْجُبْنَ!" },
+              { type: "mcq", id: "a_u5a_5", prompt: "من قصة (ماذا تأكل؟): رَدَّ الْأَسَدُ: مَاذَا تَأْكُلُ؟", icon: "🦁", options: ["الْخَسَّ", "الْفَأْرَ", "السُّكَّرَ"], answer: "الْفَأْرَ", explain: "رَدَّ الْأَسَدُ: الْفَأْرَ!" },
+              { type: "mcq", id: "a_u5a_6", prompt: "من قصة (أميرة وأسرتها السعيدة): مَنْ تَحْكِي لِأَمِيرَةَ قِصَصًا جَمِيلَةً؟", options: ["الْجَدَّةُ", "صَدِيقَتُهَا", "الْمُعَلِّمَةُ"], answer: "الْجَدَّةُ", explain: "الْجَدَّةُ كَانَتْ تَحْكِي لِأَمِيرَةَ قِصَصًا جَمِيلَةً!" },
+              { type: "mcq", id: "a_u5a_7", prompt: "من قصة (عالم الحيوان): مَنْ هُوَ مَلِكُ الْغَابَةِ؟", options: ["الْأَرْنَبُ", "الْأَسَدُ", "الْبُلْبُلُ"], answer: "الْأَسَدُ", explain: "قَالَ الْأَبُ: الْأَسَدُ هُوَ مَلِكُ الْغَابَةِ." },
+              { type: "mcq", id: "a_u5a_8", prompt: "من قصة (أحب أسرتي): أَنَا أُحِبُّ .....", icon: "👨‍👩‍👧‍👦", options: ["أُسْرَتِي", "الْغَابَةَ", "السَّمَكَ"], answer: "أُسْرَتِي", explain: "أَنَا أُحِبُّ أَبِي وَأُمِّي وَأَخِي وَأُخْتِي وَجَدِّي وَجَدَّتِي... أُسْرَتِي!" }
+            ]
+          },
+          {
+            id: "u5l2",
+            title: "هذا جسمي & هذه مدرستي",
+            desc: "الوحدة ٣ و٤ من الكتاب المدرسي",
+            tag: "قصتان",
+            questions: [
+              { type: "mcq", id: "a_u5b_1", prompt: "من قصة (هذا جسمي): قَالَتْ فَرَحُ: هَذَا ..... يَشُمُّ الْوَرْدَ.", icon: "👃", options: ["أَنْفِي", "فَمِي", "قَدَمِي"], answer: "أَنْفِي", explain: "الأنف يشم رائحة الورد!" },
+              { type: "mcq", id: "a_u5b_2", prompt: "من قصة (هذا جسمي): قَالَ عُمَرُ: هَذِهِ ..... تَقْرَأُ الْكُتُبَ.", icon: "👁️", options: ["يَدِي", "عَيْنِي", "قَدَمِي"], answer: "عَيْنِي", explain: "العين تقرأ الكتب وترى الأشياء!" },
+              { type: "mcq", id: "a_u5b_3", prompt: "من قصة (هذا جسمي): قَالَتْ وَعْدُ: هَذَا ..... يَأْكُلُ الْعَسَلَ.", icon: "👄", options: ["فَمِي", "أَنْفِي", "عَيْنِي"], answer: "فَمِي", explain: "الفم يأكل العسل ويتحدث!" },
+              { type: "mcq", id: "a_u5b_4", prompt: "من قصة (هذا جسمي): قَالَ أَحْمَدُ: هَذِهِ ..... تَقِفُ فَوْقَ الْعُشْبِ.", icon: "🦶", options: ["يَدِي", "قَدَمِي", "أُذُنِي"], answer: "قَدَمِي", explain: "القدم تقف وتمشي وتجري!" },
+              { type: "mcq", id: "a_u5b_5", prompt: "من قصة (هذا جسمي): قَالَتْ مَلَكُ: هَذِهِ ..... تَكْتُبُ اسْمِي.", icon: "✋", options: ["يَدِي", "عَيْنِي", "فَمِي"], answer: "يَدِي", explain: "اليد تكتب وتمسك القلم!" },
+              { type: "mcq", id: "a_u5b_6", prompt: "من قصة (هذه مدرستي): هَذِهِ مُعَلِّمَتِي .....", options: ["هِنْدُ", "سُنْدُسُ", "سَارَةُ"], answer: "هِنْدُ", explain: "هَذِهِ مُعَلِّمَتِي هِنْدُ!" },
+              { type: "mcq", id: "a_u5b_7", prompt: "من قصة (هذه مدرستي): أَلْعَبُ وَأَتَمَرَّنُ فِي .....", options: ["الْمَلْعَبِ", "الْغَابَةِ", "الْحَقْلِ"], answer: "الْمَلْعَبِ", explain: "أَلْعَبُ فِي الْمَلْعَبِ وَأَتَمَرَّنُ." },
+              { type: "mcq", id: "a_u5b_8", prompt: "من قصة (يوم في المدرسة): مَاذَا رَسَمَ كَرِيمٌ؟", icon: "🌸", options: ["زَهْرَةً مُلَوَّنَةً", "قِطَّةً", "بَيْتًا"], answer: "زَهْرَةً مُلَوَّنَةً", explain: "رسم كريم زهرة ملونة فيها أحمر وأصفر وأخضر!" }
+            ]
+          },
+          {
+            id: "u5l3",
+            title: "أناشيد الكتاب الأربعة",
+            desc: "أكمل البيت من كل نشيد في الكتاب!",
+            tag: "أناشيد",
+            questions: [
+              { type: "mcq", id: "a_u5s_1", prompt: "أكمل نشيد (أسرتي): أُمِّي أُمِّي نُورُ .....", options: ["الْقَلْبِ", "الْحُبِّ", "الْبَيْتِ"], answer: "الْقَلْبِ", explain: "أمي أمي نور القلب — وأبي عندي رمز الحب!" },
+              { type: "mcq", id: "a_u5s_2", prompt: "أكمل نشيد (أسرتي): وَأَبِي عِنْدِي رَمْزُ .....", options: ["النُّورِ", "الْحُبِّ", "الْقُرْبِ"], answer: "الْحُبِّ", explain: "وأبي عندي رمز الحب!" },
+              { type: "mcq", id: "a_u5s_3", prompt: "أكمل نشيد (لوحتي الجديدة): فَلَوْحَتِي الْجَدِيدَةُ عَنْ ..... سَعِيدَةٍ", options: ["غَابَةٍ", "مَدْرَسَةٍ", "قَرْيَةٍ"], answer: "غَابَةٍ", explain: "فلوحتي الجديدة عن غابة سعيدة!" },
+              { type: "mcq", id: "a_u5s_4", prompt: "أكمل نشيد (أحب جسمي): أُبْصِرُ بِالْعَيْنَيْنِ طَيْرًا فِي .....", options: ["السَّمَاءِ", "الْمَاءِ", "الْفِنَاءِ"], answer: "السَّمَاءِ", explain: "أبصر بالعينين طيرًا في السماء!" },
+              { type: "mcq", id: "a_u5s_5", prompt: "أكمل نشيد (أحب جسمي): أَسْمَعُ بِالْأُذُنَيْنِ صَوْتَ .....", options: ["الْأَصْدِقَاءِ", "الْأَسَدِ", "الْمَطَرِ"], answer: "الْأَصْدِقَاءِ", explain: "أسمع بالأذنين صوت الأصدقاء!" },
+              { type: "mcq", id: "a_u5s_6", prompt: "أكمل نشيد (أحب مدرستي): أَكْتُبُ حَرْفًا أَرْسُمُ .....", options: ["شَمْسًا", "وَرْدًا", "قَمَرًا"], answer: "شَمْسًا", explain: "أكتب حرفًا أرسم شمسًا — وأردد خلف معلمتي!" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "u6",
+        num: "٦",
+        title: "المقاطع الصوتية والترتيب",
+        subtitle: "التحليل إلى مقاطع صوتية + ترتيب الجمل (ص٥ و٦)",
+        icon: "✂️",
+        accent: "#3d6e4e",
+        soft: "#eaf4ee",
+        helper: "syllable",
+        levels: [
+          {
+            id: "u6l1",
+            title: "التحليل إلى مقاطع صوتية",
+            desc: "كل الـ ١١ كلمة من المرجع (ص٥)!",
+            tag: "تحليل",
+            questions: [
+              { type: "mcq", id: "a_u6s_1", prompt: "اختر التحليل الصوتي الصحيح + عدد المقاطع:", word: "تِمْسَاح", options: ["تِمْ / سَا / ح (٣)", "تِ / مْ / سَ / ا / ح (٥)", "تِمْسَا / ح (٢)"], answer: "تِمْ / سَا / ح (٣)", explain: "الساكن (مْ) مع اللي قبله، والمد (سَا) مع الممدود ← ٣ مقاطع!" },
+              { type: "mcq", id: "a_u6s_2", prompt: "اختر التحليل الصوتي الصحيح + عدد المقاطع:", word: "آمَال", options: ["آ / مَا / ل (٣)", "آمَ / ا / ل (٣)", "آ / مَ / ا / ل (٤)"], answer: "آ / مَا / ل (٣)", explain: "آ (همزة+مد) / مَا (مد وممدود) / ل ← ٣ مقاطع!" },
+              { type: "mcq", id: "a_u6s_3", prompt: "اختر التحليل الصوتي الصحيح + عدد المقاطع:", word: "أَحْمَد", options: ["أَ / حْ / مَ / د (٤)", "أَحْ / مَ / د (٣)", "أَحْمَ / د (٢)"], answer: "أَحْ / مَ / د (٣)", explain: "الساكن (حْ) مع اللي قبله ← أَحْ / مَ / د (٣ مقاطع)." },
+              { type: "mcq", id: "a_u6s_4", prompt: "اختر التحليل الصوتي الصحيح + عدد المقاطع:", word: "ثُعْبَان", options: ["ثُعْ / بَا / ن (٣)", "ثُ / عْ / بَا / ن (٤)", "ثُعْبَا / ن (٢)"], answer: "ثُعْ / بَا / ن (٣)", explain: "ثُعْ / بَا / ن ← ٣ مقاطع!" },
+              { type: "mcq", id: "a_u6s_5", prompt: "اختر التحليل الصوتي الصحيح + عدد المقاطع:", word: "يَكْتُب", options: ["يَكْ / تُ / ب (٣)", "يَ / كْ / تُ / ب (٤)", "يَكْتُ / ب (٢)"], answer: "يَكْ / تُ / ب (٣)", explain: "الساكن (كْ) مع (يَ) ← يَكْ / تُ / ب (٣ مقاطع)." },
+              { type: "mcq", id: "a_u6s_6", prompt: "اختر التحليل الصوتي الصحيح + عدد المقاطع:", word: "حِصَان", options: ["حِ / صَا / ن (٣)", "حِصَا / ن (٢)", "حِ / صَ / ا / ن (٤)"], answer: "حِ / صَا / ن (٣)", explain: "حِ / صَا / ن ← ٣ مقاطع!" },
+              { type: "mcq", id: "a_u6s_7", prompt: "اختر التحليل الصوتي الصحيح + عدد المقاطع:", word: "خُوفُو", options: ["خُ / و / فُ / و (٤)", "خُو / فُو (٢)", "خُوفُ / و (٢)"], answer: "خُو / فُو (٢)", explain: "مدّان بالواو ← خُو / فُو (مقطعان = ٢)!" },
+              { type: "mcq", id: "a_u6s_8", prompt: "اختر التحليل الصوتي الصحيح + عدد المقاطع:", word: "ثِمَارٌ", options: ["ثِ / مَا / رٌ (٣)", "ثِمَ / ا / رٌ (٣)", "ثِ / مَ / ا / رٌ (٤)"], answer: "ثِ / مَا / رٌ (٣)", explain: "ثِ / مَا / رٌ ← ٣ مقاطع!" },
+              { type: "mcq", id: "a_u6s_9", prompt: "اختر التحليل الصوتي الصحيح + عدد المقاطع:", word: "نَحِيفٌ", options: ["نَ / حِي / فٌ (٣)", "نَحِ / ي / فٌ (٣)", "نَ / حِ / ي / فٌ (٤)"], answer: "نَ / حِي / فٌ (٣)", explain: "مد بالياء (حِي) مع بعضه ← نَ / حِي / فٌ (٣ مقاطع)!" },
+              { type: "mcq", id: "a_u6s_10", prompt: "اختر التحليل الصوتي الصحيح + عدد المقاطع:", word: "دَوَاء", options: ["دَ / وَا / ء (٣)", "دَوَ / ا / ء (٣)", "دَ / وَ / ا / ء (٤)"], answer: "دَ / وَا / ء (٣)", explain: "دَ / وَا / ء ← ٣ مقاطع!" },
+              { type: "mcq", id: "a_u6s_11", prompt: "اختر التحليل الصوتي الصحيح + عدد المقاطع:", word: "جَزَرٌ", options: ["جَ / زَ / رٌ (٣)", "جَزَ / رٌ (٢)", "جَ / زَرٌ (٢)"], answer: "جَ / زَ / رٌ (٣)", explain: "كلها حروف متحركة، كل حرف لوحده ← جَ / زَ / رٌ (٣ مقاطع)!" }
+            ]
+          },
+          {
+            id: "u6l2",
+            title: "رتّب الجمل المفيدة",
+            desc: "كل الـ ٥ جمل من المرجع (ص٦)!",
+            tag: "ترتيب",
+            questions: [
+              { type: "order", id: "a_u6o_1", prompt: "رتّب الكلمات لتكوّن جملة مفيدة:", answerTokens: ["فَتَحَ", "التِّلْمِيذُ", "النَّافِذَةَ"], speakText: "فتح التلميذ النافذة", explain: "الجملة الصحيحة: فَتَحَ التِّلْمِيذُ النَّافِذَةَ." },
+              { type: "order", id: "a_u6o_2", prompt: "رتّب الكلمات لتكوّن جملة مفيدة:", answerTokens: ["سَمِعَ", "التِّلْمِيذُ", "الدَّرْسَ"], speakText: "سمع التلميذ الدرس", explain: "الجملة الصحيحة: سَمِعَ التِّلْمِيذُ الدَّرْسَ." },
+              { type: "order", id: "a_u6o_3", prompt: "رتّب الكلمات لتكوّن جملة مفيدة:", answerTokens: ["يَشْرَبُ", "صَالِحٌ", "الْعَصِيرَ"], speakText: "يشرب صالح العصير", explain: "الجملة الصحيحة: يَشْرَبُ صَالِحٌ الْعَصِيرَ." },
+              { type: "order", id: "a_u6o_4", prompt: "رتّب الكلمات لتكوّن جملة مفيدة:", answerTokens: ["يَلْعَبُ", "حَازِمٌ", "فِي", "الْحَدِيقَةِ"], speakText: "يلعب حازم في الحديقة", explain: "الجملة الصحيحة: يَلْعَبُ حَازِمٌ فِي الْحَدِيقَةِ." },
+              { type: "order", id: "a_u6o_5", prompt: "رتّب الكلمات لتكوّن جملة مفيدة:", answerTokens: ["تَكْتُبُ", "مُشِيرَةُ", "الْوَاجِبَ"], speakText: "تكتب مشيرة الواجب", explain: "الجملة الصحيحة: تَكْتُبُ مُشِيرَةُ الْوَاجِبَ." },
+              { type: "order", id: "a_u6o_6", prompt: "جملة إضافية من تمرين الخط (ص٦):", answerTokens: ["نَحْنُ", "نَذْهَبُ", "إِلَى", "الْمَدْرَسَةِ", "صَبَاحًا"], speakText: "نحن نذهب إلى المدرسة صباحاً", explain: "نَحْنُ نَذْهَبُ إِلَى الْمَدْرَسَةِ صَبَاحًا — أحسنتِ!" }
+            ]
+          },
+          {
+            id: "u6l3",
+            title: "مراجعة شاملة للأساليب",
+            desc: "أسئلة مختلطة من ص٥ وص٦ من المرجع",
+            tag: "تحدي ختامي",
+            questions: [
+              { type: "mcq", id: "a_u6m_1", prompt: "تخيّر الإجابة الصحيحة:", word: "..... مُهَنْدِسَات.", options: ["هذا", "هذه", "أنا", "هؤلاء"], answer: "هؤلاء", explain: "مهندسات جمع عاقل ← (هؤلاء)." },
+              { type: "mcq", id: "a_u6m_2", prompt: "تخيّر الإجابة الصحيحة:", word: "..... أَصْدِقَاء.", options: ["أنا", "نحن", "هو", "هي"], answer: "نحن", explain: "أصدقاء جمع ← (نحن)." },
+              { type: "mcq", id: "a_u6m_3", prompt: "تخيّر الإجابة الصحيحة:", word: "..... أَجْلِسُ فِي الْفَصْلِ.", options: ["أنا", "نحن", "هو", "هي"], answer: "أنا", explain: "أجلس للمتكلم المفرد ← (أنا)." },
+              { type: "mcq", id: "a_u6m_4", prompt: "تخيّر الإجابة الصحيحة:", word: "..... أَزْهَارٌ جَمِيلَةٌ.", options: ["هذا", "هذه", "هؤلاء", "أنا"], answer: "هذه", explain: "أزهار جمع غير عاقل ← (هذه)." },
+              { type: "mcq", id: "a_u6m_5", prompt: "أي كلمة بها ياء ملكية حقيقية؟", options: ["حَدِيقَة", "يَقْضِي", "لُعْبَتِي", "حَلِيب"], answer: "لُعْبَتِي", explain: "(لُعْبَتِي) يعني لعبة خاصة بي!" },
+              { type: "mcq", id: "a_u6m_6", prompt: "كم عدد المقاطع الصوتية في كلمة: (تِمْسَاح)؟", options: ["مقطعان (٢)", "٣ مقاطع", "٤ مقاطع"], answer: "٣ مقاطع", explain: "تِمْ / سَا / ح ← ٣ مقاطع صوتية!" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const BADGES = [
+      { id: "b1", icon: "🌟", name: "نجمة الحروف", req: "إتمام أي مستوى في الوحدة ١", check: st => ["u1l1","u1l2","u1l3"].some(k => (st.lanterns[k]||0) >= 1) },
+      { id: "b2", icon: "🪔", name: "صائدة المد", req: "جمع ٣ فوانيس في ما نوع المد", check: st => (st.lanterns["u2l1"]||0) >= 3 },
+      { id: "b3", icon: "👑", name: "أميرة القواعد", req: "إتمام الوحدة ٣ كاملة", check: st => ["u3l1","u3l2","u3l3"].every(k => (st.lanterns[k]||0) >= 1) },
+      { id: "b4", icon: "🧭", name: "بطلة الإشارة", req: "إتمام أسماء الإشارة والضمائر", check: st => ["u4l1","u4l2","u4l3"].every(k => (st.lanterns[k]||0) >= 1) },
+      { id: "b5", icon: "📚", name: "راوية القصص", req: "إتمام الوحدة ٥ كاملة", check: st => ["u5l1","u5l2","u5l3"].every(k => (st.lanterns[k]||0) >= 1) },
+      { id: "b6", icon: "✂️", name: "فنانة المقاطع", req: "إتمام التحليل الصوتي", check: st => (st.lanterns["u6l1"]||0) >= 1 },
+      { id: "b7", icon: "🏆", name: "بطلة الامتحان", req: "تحقيق ٨٠٪ فأكثر في الامتحان", check: st => (st.bestExam || 0) >= 80 },
+      { id: "b8", icon: "🎓", name: "جوهرة الفرنسيسكان", req: "جمع ٣٦ فانوساً أو أكثر", check: st => totalLanterns(st) >= 36 }
+    ];
+
+    const ALL_Q = {};
+    UNITS.forEach(u => u.levels.forEach(l => l.questions.forEach(q => {
+      ALL_Q[q.id] = Object.assign({ unitId: u.id, levelId: l.id }, q);
+    })));
+
+    // =========================================================================
+    // 5. PERSISTENCE
+    // =========================================================================
+    const STORE_KEY = "wahat_alhuruf_g1_v1";
+    let state = loadState();
+
+    function defaultState() {
+      return { name: "أميرة", lanterns: {}, mistakes: [], bestExam: 0, examTries: 0 };
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        return raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
+      } catch (e) { return defaultState(); }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      const el = document.getElementById("hdr-lanterns");
+      if (el) el.textContent = String(totalLanterns(state));
+    }
+    function totalLanterns(st = state) {
+      return Object.values(st.lanterns).reduce((a, b) => a + b, 0);
+    }
+    function addMistake(id) {
+      if (id && ALL_Q[id] && !state.mistakes.includes(id)) { state.mistakes.push(id); saveState(); }
+    }
+    function clearMistake(id) {
+      const i = state.mistakes.indexOf(id);
+      if (i !== -1) { state.mistakes.splice(i, 1); saveState(); }
+    }
+
+    // =========================================================================
+    // 6. APP STATE & HELPERS
+    // =========================================================================
+    const app = document.getElementById("app");
+    const modalRoot = document.getElementById("modal-root");
+    let tab = "home"; // home | library | board | badges | play | summary
+    let session = null;
+    let timerId = null;
+    let boardColor = "#0b4a4d";
+    let boardGuide = true;
+
+    function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+    function shuffle(a) {
+      const r = a.slice();
+      for (let i = r.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [r[i], r[j]] = [r[j], r[i]];
+      }
+      return r;
+    }
+    function esc(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+    function updateNavActive() {
+      document.querySelectorAll(".nav-pill[data-tab]").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      const wrap = document.getElementById("top-nav-wrap");
+      if (wrap) wrap.style.display = tab === "play" ? "none" : "block";
+    }
+    function renderLanterns(n, size = "text-sm") {
+      return [1, 2, 3].map(i => `<span class="${size} ${i <= n ? "opacity-100" : "opacity-20 grayscale"}">🪔</span>`).join("");
+    }
+    function fmtTime(s) {
+      const m = Math.floor(Math.max(0, s) / 60);
+      const sec = Math.max(0, s) % 60;
+      return `${m}:${String(sec).padStart(2, "0")}`;
+    }
+
+    // =========================================================================
+    // 7. QUIZ ENGINE
+    // =========================================================================
+    function startLevel(uId, lId) {
+      sfxTap();
+      stopTimer();
+      const unit = UNITS.find(u => u.id === uId);
+      const level = unit.levels.find(l => l.id === lId);
+      session = {
+        mode: "level", unit, level,
+        title: `${unit.title} • ${level.title}`,
+        accent: unit.accent,
+        questions: level.questions.slice(),
+        idx: 0, firstRight: 0, answered: false, wrongOnce: false,
+        results: [], tiles: [], chosen: [], typed: "", useTyping: false, hintOn: false,
+        feedback: null, lastPick: null, timer: 0
+      };
+      prepQ();
+      tab = "play";
+      render();
+    }
+
+    function startMistakes() {
+      sfxTap();
+      const qs = state.mistakes.map(id => ALL_Q[id]).filter(Boolean);
+      if (!qs.length) return;
+      stopTimer();
+      session = {
+        mode: "mistakes", unit: null, level: null,
+        title: "حقيبة الأخطاء (أعد المحاولة)",
+        accent: "#c98a12",
+        questions: qs,
+        idx: 0, firstRight: 0, answered: false, wrongOnce: false,
+        results: [], tiles: [], chosen: [], typed: "", useTyping: false, hintOn: false,
+        feedback: null, lastPick: null, timer: 0
+      };
+      prepQ();
+      tab = "play";
+      render();
+    }
+
+    function startExam(withTimer = true) {
+      sfxTap();
+      stopTimer();
+      // 20 balanced questions covering ALL 6 units!
+      const picks = [
+        ...shuffle(UNITS[0].levels[0].questions).slice(0, 2),
+        ...shuffle(UNITS[0].levels[1].questions).slice(0, 2),
+        ...shuffle(UNITS[1].levels[0].questions).slice(0, 2),
+        ...shuffle(UNITS[1].levels[1].questions).slice(0, 1),
+        ...shuffle(UNITS[1].levels[2].questions).slice(0, 1),
+        ...shuffle(UNITS[2].levels[0].questions).slice(0, 1),
+        ...shuffle(UNITS[2].levels[1].questions).slice(0, 1),
+        ...shuffle(UNITS[2].levels[2].questions).slice(0, 1),
+        ...shuffle(UNITS[3].levels[0].questions).slice(0, 2),
+        ...shuffle(UNITS[3].levels[1].questions).slice(0, 1),
+        ...shuffle(UNITS[3].levels[2].questions).slice(0, 1),
+        ...shuffle(UNITS[4].levels[0].questions).slice(0, 1),
+        ...shuffle(UNITS[4].levels[1].questions).slice(0, 1),
+        ...shuffle(UNITS[4].levels[2].questions).slice(0, 1),
+        ...shuffle(UNITS[5].levels[0].questions).slice(0, 1),
+        ...shuffle(UNITS[5].levels[1].questions).slice(0, 1)
+      ];
+      session = {
+        mode: "exam", unit: null, level: null,
+        title: "الامتحان الشامل لنصف العام",
+        accent: "#c8553d",
+        questions: picks,
+        idx: 0, firstRight: 0, answered: false, wrongOnce: false,
+        results: [], tiles: [], chosen: [], typed: "", useTyping: false, hintOn: false,
+        feedback: null, lastPick: null, timer: withTimer ? 18 * 60 : 0
+      };
+      if (withTimer) {
+        timerId = setInterval(() => {
+          if (!session || session.mode !== "exam" || tab !== "play") { stopTimer(); return; }
+          session.timer--;
+          const el = document.getElementById("ex-timer");
+          if (el) el.textContent = fmtTime(session.timer);
+          if (session.timer <= 0) { stopTimer(); finishSession(); }
+        }, 1000);
+      }
+      prepQ();
+      tab = "play";
+      render();
+    }
+
+    function prepQ() {
+      const q = session.questions[session.idx];
+      session.answered = false;
+      session.wrongOnce = false;
+      session.chosen = [];
+      session.typed = "";
+      session.hintOn = false;
+      session.feedback = null;
+      session.lastPick = null;
+
+      if (q.type === "spell") {
+        const letters = Array.from(q.answer);
+        const pool = ["م", "ر", "س", "ب", "ت", "ن", "ل", "د"].filter(x => !letters.includes(x));
+        const extras = shuffle(pool).slice(0, 2);
+        session.tiles = shuffle(letters.concat(extras)).map((ch, i) => ({ id: i, ch, used: false }));
+      } else if (q.type === "order") {
+        session.tiles = shuffle(q.answerTokens).map((tok, i) => ({ id: i, tok, used: false }));
+      } else {
+        session.tiles = [];
+      }
+    }
+
+    function submitAnswer(ok, userTxt = "") {
+      const q = session.questions[session.idx];
+      if (session.answered) return;
+
+      if (session.mode === "exam") {
+        session.answered = true;
+        if (ok) { session.firstRight++; clearMistake(q.id); sfxGood(); }
+        else { addMistake(q.id); sfxTry(); }
+        session.results.push({ q, ok, userTxt });
+        session.feedback = {
+          ok,
+          title: ok ? "إجابة صحيحة! أحسنتِ يا بطلة!" : "لا بأس، محاولة جميلة!",
+          text: q.explain || ""
+        };
+        render();
+        return;
+      }
+
+      if (ok) {
+        session.answered = true;
+        if (!session.wrongOnce) session.firstRight++;
+        if (session.mode === "mistakes") clearMistake(q.id);
+        sfxGood();
+        const cheers = [
+          `ممتازة يا ${state.name}!`,
+          `رائعة جداً يا بطلة!`,
+          `إجابة ذهبية!`,
+          `أحسنتِ! استمري يا نجمة!`
+        ];
+        session.feedback = {
+          ok: true,
+          title: cheers[Math.floor(Math.random() * cheers.length)],
+          text: q.explain || ""
+        };
+        session.results.push({ q, ok: !session.wrongOnce, userTxt });
+      } else {
+        session.wrongOnce = true;
+        addMistake(q.id);
+        sfxTry();
+        session.feedback = {
+          ok: false,
+          title: "قريبة جداً! جرّبي مرة أخرى 🌿",
+          text: q.hint ? `تلميح: ${q.hint}` : "اقرئي السؤال بهدوء وجربي تاني."
+        };
+        setTimeout(() => {
+          const card = document.getElementById("q-wrap");
+          if (card) { card.classList.remove("anim-shake"); void card.offsetWidth; card.classList.add("anim-shake"); }
+        }, 10);
+      }
+      render();
+    }
+
+    function nextQ() {
+      sfxTap();
+      if (session.idx < session.questions.length - 1) {
+        session.idx++;
+        prepQ();
+        render();
+      } else {
+        finishSession();
+      }
+    }
+
+    function finishSession() {
+      stopTimer();
+      const total = session.questions.length;
+      const pct = Math.round((session.firstRight / total) * 100);
+      const earned = pct >= 90 ? 3 : pct >= 65 ? 2 : 1;
+
+      if (session.mode === "level") {
+        const prev = state.lanterns[session.level.id] || 0;
+        if (earned > prev) state.lanterns[session.level.id] = earned;
+      } else if (session.mode === "exam") {
+        state.examTries = (state.examTries || 0) + 1;
+        if (pct > (state.bestExam || 0)) state.bestExam = pct;
+      }
+      saveState();
+
+      session.summary = { total, correct: session.firstRight, pct, earned };
+      tab = "summary";
+      sfxCelebrate();
+      if (pct >= 65) launchPetals(pct >= 90 ? 70 : 40);
+      render();
+    }
+
+    // =========================================================================
+    // 8. MODALS (Name & Exam Options & Reset)
+    // =========================================================================
+    function closeModal() { modalRoot.innerHTML = ""; }
+
+    function openExamModal() {
+      sfxTap();
+      modalRoot.innerHTML = `
+        <div id="m-bg" class="fixed inset-0 z-50 bg-[#0b4a4d]/45 backdrop-blur-sm flex items-center justify-center p-3">
+          <div class="paper-card rounded-3xl max-w-md w-full p-6 text-center anim-in">
+            <div class="text-5xl mb-2">📜</div>
+            <h2 class="text-2xl font-black text-[#0b4a4d]">الامتحان الشامل لنصف العام</h2>
+            <p class="text-sm sm:text-base font-bold text-[#526869] mt-1.5 mb-5">
+              ٢٠ سؤالاً متنوعاً من كل الوحدات الست: الحروف، المد والممدود، المذكر والمؤنث، ياء الملكية، أسماء الإشارة، الضمائر، القصص، الأناشيد، المقاطع، وترتيب الجمل!
+            </p>
+            <div class="space-y-2.5">
+              <button id="ex-t" class="btn-primary-oasis w-full py-3.5 rounded-2xl font-black text-base">⏱️ بدء الامتحان بوقت (١٨ دقيقة)</button>
+              <button id="ex-n" class="btn-soft w-full py-3 rounded-2xl font-extrabold text-base">🌿 تدريب هادئ بدون وقت</button>
+              <button id="m-x" class="mt-2 text-sm font-bold text-[#7c9091] hover:text-[#0b4a4d]">إلغاء</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("m-bg").onclick = e => { if (e.target.id === "m-bg") closeModal(); };
+      document.getElementById("m-x").onclick = closeModal;
+      document.getElementById("ex-t").onclick = () => { closeModal(); startExam(true); };
+      document.getElementById("ex-n").onclick = () => { closeModal(); startExam(false); };
+    }
+
+    function openNameModal() {
+      sfxTap();
+      modalRoot.innerHTML = `
+        <div id="m-bg" class="fixed inset-0 z-50 bg-[#0b4a4d]/45 backdrop-blur-sm flex items-center justify-center p-3">
+          <div class="paper-card rounded-3xl max-w-sm w-full p-6 text-center anim-in">
+            <div class="text-4xl mb-2">🌸</div>
+            <h2 class="text-xl font-black text-[#0b4a4d] mb-1">ما اسم البطلة؟</h2>
+            <p class="text-xs font-bold text-[#526869] mb-4">سنشجعها باسمها طوال المراجعة!</p>
+            <input id="n-inp" maxlength="20" value="${esc(state.name)}" class="w-full px-4 py-3 rounded-2xl border-2 border-[#d9c9aa] text-center font-black text-lg text-[#0b4a4d] focus:outline-none focus:border-[#116b6e] mb-4" />
+            <div class="flex gap-2">
+              <button id="m-x" class="btn-soft flex-1 py-2.5 rounded-2xl font-extrabold">إلغاء</button>
+              <button id="m-ok" class="btn-primary-oasis flex-1 py-2.5 rounded-2xl font-black">حفظ</button>
+            </div>
+          </div>
+        </div>
+      `;
+      const inp = document.getElementById("n-inp");
+      inp.focus(); inp.select();
+      const save = () => { state.name = inp.value.trim() || "أميرة"; saveState(); closeModal(); render(); };
+      document.getElementById("m-ok").onclick = save;
+      document.getElementById("m-x").onclick = closeModal;
+      document.getElementById("m-bg").onclick = e => { if (e.target.id === "m-bg") closeModal(); };
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") save(); });
+    }
+
+    function openResetModal() {
+      sfxTap();
+      modalRoot.innerHTML = `
+        <div id="m-bg" class="fixed inset-0 z-50 bg-[#0b4a4d]/45 backdrop-blur-sm flex items-center justify-center p-3">
+          <div class="paper-card rounded-3xl max-w-sm w-full p-6 text-center anim-in">
+            <div class="text-4xl mb-2">🧹</div>
+            <h2 class="text-xl font-black text-[#0b4a4d] mb-1">إعادة البدء من جديد؟</h2>
+            <p class="text-sm font-bold text-[#526869] mb-4">سيتم مسح الفوانيس والأخطاء المحفوظة على هذا الجهاز.</p>
+            <div class="flex gap-2">
+              <button id="m-x" class="btn-soft flex-1 py-2.5 rounded-2xl font-extrabold">تراجع</button>
+              <button id="m-go" class="flex-1 py-2.5 rounded-2xl font-black text-white bg-[#c8553d] cursor-pointer">مسح الكل</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("m-x").onclick = closeModal;
+      document.getElementById("m-go").onclick = () => {
+        const keep = state.name;
+        state = defaultState();
+        state.name = keep;
+        saveState();
+        closeModal();
+        render();
+      };
+      document.getElementById("m-bg").onclick = e => { if (e.target.id === "m-bg") closeModal(); };
+    }
+
+    // =========================================================================
+    // 9. RENDER VIEWS
+    // =========================================================================
+    function renderHome() {
+      const earned = totalLanterns(state);
+      const maxL = 54; // 6 * 3 * 3
+      const pct = Math.round((earned / maxL) * 100);
+      const circ = 2 * Math.PI * 38;
+      const offset = circ - (pct / 100) * circ;
+      const mis = state.mistakes.length;
+
+      let rec = null;
+      for (const u of UNITS) {
+        for (const l of u.levels) {
+          if ((state.lanterns[l.id] || 0) < 3) { rec = { u, l }; break; }
+        }
+        if (rec) break;
+      }
+
+      app.innerHTML = `
+        <div class="space-y-6 anim-in">
+          <!-- Warm Desert Oasis Hero (Completely different layout from English site!) -->
+          <section class="oasis-arch p-5 sm:p-8 text-[#fffdf8]" style="background: linear-gradient(125deg, #0b4a4d 0%, #116b6e 55%, #1c7c77 100%); box-shadow: 0 18px 40px -22px rgba(11,74,77,0.75);">
+            <div class="absolute -left-12 -bottom-16 w-48 h-48 rounded-full border-[18px] border-[#e9b44c]/15"></div>
+            <div class="absolute right-8 -top-12 w-32 h-32 rounded-full bg-[#e9b44c]/12"></div>
+            <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+              <div class="text-center sm:text-right space-y-2.5 flex-1">
+                <div class="inline-flex items-center gap-1.5 bg-[#ffffff]/15 border border-[#e9b44c]/35 text-[#fce8a6] px-3 py-1 rounded-full text-xs font-extrabold">
+                  <span>✨</span> مراجعة نصف العام ٢٠٢٦ / ٢٠٢٧ • أ/ تهاني ناجح &amp; أ/ كريستين حلمي
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-black leading-tight">
+                  أهلاً يا <button id="edit-nm" class="underline decoration-[#e9b44c] decoration-4 underline-offset-4 cursor-pointer">${esc(state.name)}</button> في واحة الحروف
+                </h1>
+                <p class="text-[#d7eeec] text-sm sm:text-base font-bold max-w-xl">
+                  تدريبات تفاعلية كاملة من الكتاب المدرسي (الوحدات الأربع، القصص والأناشيد) ومرجع الأساليب والمقاطع الصوتية.
+                </p>
+                <div class="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                  ${rec ? `
+                    <button id="btn-go-rec" class="btn-gold px-5 py-3 rounded-2xl font-black text-sm sm:text-base flex items-center gap-2">
+                      <span>🪔</span> <span>ابدئي: ${esc(rec.l.title)}</span>
+                    </button>
+                  ` : `
+                    <button id="btn-go-rec" class="btn-gold px-5 py-3 rounded-2xl font-black text-sm sm:text-base">🏆 ابدئي الامتحان الشامل</button>
+                  `}
+                  <button id="btn-go-mis" class="px-4 py-3 rounded-2xl font-extrabold text-sm bg-white/15 border border-white/25 text-white hover:bg-white/25 transition cursor-pointer ${mis ? "" : "opacity-60"}" ${mis ? "" : "disabled"}>
+                    🎯 حقيبة الأخطاء (${mis})
+                  </button>
+                </div>
+              </div>
+
+              <!-- Circular SVG Progress Ring (Fresh visual cue!) -->
+              <div class="shrink-0 flex flex-col items-center">
+                <svg width="106" height="106" viewBox="0 0 96 96">
+                  <circle cx="48" cy="48" r="38" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="9" />
+                  <circle cx="48" cy="48" r="38" fill="none" stroke="#e9b44c" stroke-width="9" stroke-linecap="round"
+                    stroke-dasharray="${circ}" stroke-dashoffset="${offset}" transform="rotate(-90 48 48)" style="transition: stroke-dashoffset .6s ease;" />
+                  <text x="48" y="45" text-anchor="middle" font-size="20" font-weight="900" fill="#fffdf8">${pct}%</text>
+                  <text x="48" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#fce8a6">إتقان</text>
+                </svg>
+                <div class="text-xs font-extrabold text-[#fce8a6] mt-1">${earned} / ${maxL} فانوس</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Oasis Journey Units List (Editorial stacked panels with arch icons) -->
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg sm:text-2xl font-black text-[#0b4a4d]">📚 رحلة الوحدات الست (١٨ مستوى)</h2>
+              <button id="edit-nm2" class="text-xs font-extrabold text-[#9c6f18] hover:underline cursor-pointer">✏️ تغيير الاسم</button>
+            </div>
+
+            ${UNITS.map(u => {
+              const ul = u.levels.reduce((a, l) => a + (state.lanterns[l.id] || 0), 0);
+              return `
+                <section class="paper-card rounded-3xl overflow-hidden">
+                  <div class="flex flex-col lg:flex-row">
+                    <!-- Unit Side Header -->
+                    <div class="lg:w-72 shrink-0 p-4 sm:p-5 flex items-center gap-3.5 border-b lg:border-b-0 lg:border-l border-[#eadfcf]" style="background:${u.soft};">
+                      <div class="w-14 h-14 rounded-t-3xl rounded-b-xl flex items-center justify-center text-2xl font-black text-white shrink-0 shadow-md" style="background:${u.accent};">
+                        ${u.icon}
+                      </div>
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2">
+                          <span class="text-xs font-black px-2 py-0.5 rounded-full bg-white/85" style="color:${u.accent};">الوحدة ${u.num}</span>
+                          <span class="text-xs font-extrabold text-[#8a5d08]">🪔 ${ul}/9</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-black text-[#1e2d2e] mt-0.5 leading-snug">${esc(u.title)}</h3>
+                        <p class="text-xs font-bold text-[#526869] leading-snug">${esc(u.subtitle)}</p>
+                      </div>
+                    </div>
+
+                    <!-- Levels Horizontal 3-col Grid -->
+                    <div class="flex-1 p-3 sm:p-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      ${u.levels.map((l, idx) => {
+                        const got = state.lanterns[l.id] || 0;
+                        const isRec = rec && rec.l.id === l.id;
+                        return `
+                          <button class="lv-go text-right rounded-2xl p-3.5 border-2 transition cursor-pointer flex flex-col justify-between gap-2 ${isRec ? "border-[#e0a532] bg-[#fcf8ec]" : "border-[#ece1cd] bg-[#fffdf9] hover:border-[#116b6e] hover:bg-[#f2faf9]"}" data-u="${u.id}" data-l="${l.id}">
+                            <div>
+                              <div class="flex items-center justify-between gap-1 mb-1">
+                                <span class="text-xs font-black px-2 py-0.5 rounded-lg text-white" style="background:${got === 3 ? "#15803d" : u.accent};">مستوى ${idx + 1}</span>
+                                <span class="text-xs font-bold text-[#7c9091]">${l.questions.length} سؤال</span>
+                              </div>
+                              <div class="font-black text-sm text-[#1e2d2e] leading-snug">${esc(l.title)}</div>
+                              <div class="text-xs font-semibold text-[#5e7273] mt-0.5 leading-snug">${esc(l.desc)}</div>
+                            </div>
+                            <div class="flex items-center justify-between pt-1 border-t border-[#efe4d0]">
+                              <span class="tracking-tighter">${renderLanterns(got, "text-base")}</span>
+                              <span class="text-xs font-extrabold" style="color:${isRec ? "#9c6f18" : u.accent};">${isRec ? "التالي ◀" : got > 0 ? "إعادة ◀" : "ابدأ ◀"}</span>
+                            </div>
+                          </button>
+                        `;
+                      }).join("")}
+                    </div>
+                  </div>
+                </section>
+              `;
+            }).join("")}
+          </div>
+
+          <footer class="text-center pt-4 space-y-1.5">
+            <div class="text-xs font-bold text-[#6e8182]">صُمّم خصيصاً للصف الأول الابتدائي • مدرسة الفرنسيسكان بقصر النيل • التقدم محفوظ تلقائياً على جهازك</div>
+            <button id="btn-rst" class="text-xs font-bold text-[#9ca8a8] hover:text-[#c8553d] underline cursor-pointer">إعادة تعيين التقدم</button>
+          </footer>
+        </div>
+      `;
+
+      document.getElementById("edit-nm").onclick = openNameModal;
+      document.getElementById("edit-nm2").onclick = openNameModal;
+      document.getElementById("btn-rst").onclick = openResetModal;
+      document.getElementById("btn-go-rec").onclick = () => { if (rec) startLevel(rec.u.id, rec.l.id); else openExamModal(); };
+      if (mis) document.getElementById("btn-go-mis").onclick = startMistakes;
+      app.querySelectorAll(".lv-go").forEach(b => b.onclick = () => startLevel(b.dataset.u, b.dataset.l));
+    }
+
+    function renderLibrary() {
+      app.innerHTML = `
+        <div class="space-y-6 anim-in">
+          <div class="text-center sm:text-right">
+            <h1 class="text-2xl sm:text-3xl font-black text-[#0b4a4d]">📚 مكتبة القصص والأناشيد المدرسية</h1>
+            <p class="text-sm font-bold text-[#526869] mt-1">اقرئي القصص والأناشيد بالتشكيل الكامل مع ميزة القراءة الصوتية قبل حل الأسئلة.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${LIBRARY_STORIES.map(s => `
+              <article class="paper-card rounded-3xl overflow-hidden flex flex-col">
+                <div class="p-4 flex items-center justify-between gap-3 bg-[#e6f4f3] border-b border-[#d4e8e6]">
+                  <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-3xl shadow-sm">${s.emoji}</div>
+                    <div>
+                      <div class="text-xs font-extrabold text-[#116b6e]">${esc(s.badge)}</div>
+                      <h2 class="text-xl font-black text-[#0b4a4d]">${esc(s.title)}</h2>
+                    </div>
+                  </div>
+                  <button class="read-blk btn-soft px-3 py-2 rounded-xl text-xs font-extrabold shrink-0" data-txt="${esc(s.lines.join(' '))}">🔊 استمعي</button>
+                </div>
+                <div class="p-4 sm:p-5 space-y-2 flex-1">
+                  ${s.lines.map(ln => `<p class="text-base sm:text-lg font-bold text-[#1e2d2e] leading-loose border-b border-dashed border-[#eadfcf] pb-1.5 last:border-b-0">${esc(ln)}</p>`).join("")}
+                </div>
+                <div class="px-4 py-3 bg-[#fcf8ec] border-t border-[#efe3cb] flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-extrabold text-[#8a5d08]">الكلمات الشائعة:</span>
+                  ${s.keyWords.map(k => `<span class="px-2.5 py-0.5 rounded-full bg-white border border-[#e5d2a4] text-xs font-black text-[#0b4a4d]">${esc(k)}</span>`).join("")}
+                </div>
+              </article>
+            `).join("")}
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-black text-[#0b4a4d] pt-2">🎵 أناشيد الوحدات الأربع</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${LIBRARY_SONGS.map(sg => `
+              <article class="paper-card rounded-3xl p-5 bg-[#fffdf8] border-r-4 border-r-[#e0a532]">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <div>
+                    <div class="text-xs font-extrabold text-[#9c6f18]">${esc(sg.unit)}</div>
+                    <h3 class="text-lg font-black text-[#0b4a4d]">${esc(sg.title)}</h3>
+                  </div>
+                  <button class="read-blk btn-soft px-3 py-1.5 rounded-xl text-xs font-extrabold" data-txt="${esc(sg.lines.join(' ، '))}">🔊 استمعي</button>
+                </div>
+                <div class="space-y-1.5 text-center bg-[#fcf8ec] rounded-2xl p-4 border border-[#efe2c6]">
+                  ${sg.lines.map(l => `<div class="text-base sm:text-lg font-extrabold text-[#2b3f40] leading-relaxed">${esc(l)}</div>`).join("")}
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      app.querySelectorAll(".read-blk").forEach(b => b.onclick = () => speakAr(b.dataset.txt, 0.82, true));
+    }
+
+    function renderBoard() {
+      app.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-4 anim-in">
+          <div class="text-center">
+            <h1 class="text-2xl sm:text-3xl font-black text-[#0b4a4d]">✍️ سبورة الخط الجميل</h1>
+            <p class="text-sm font-bold text-[#526869] mt-1">تدربي على كتابة جملة المراجعة (ص٦) بإصبعك أو بالماوس فوق السطر!</p>
+          </div>
+
+          <div class="paper-card rounded-3xl p-4 sm:p-6 space-y-4">
+            <div class="bg-[#e6f4f3] border border-[#cde6e3] rounded-2xl p-3.5 text-center">
+              <div class="text-xs font-extrabold text-[#116b6e] mb-1">الجملة المطلوبة (من مرجع الأسئلة):</div>
+              <div class="text-2xl sm:text-3xl font-black text-[#0b4a4d]">نَحْنُ نَذْهَبُ إِلَى الْمَدْرَسَةِ صَبَاحًا</div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold text-[#526869]">لون القلم:</span>
+                ${["#0b4a4d", "#c8553d", "#2e6f95", "#9c6f18"].map(c => `
+                  <button class="ink-dot w-7 h-7 rounded-full border-2 cursor-pointer ${boardColor === c ? "scale-110 border-[#1e2d2e]" : "border-white shadow"}" style="background:${c};" data-c="${c}"></button>
+                `).join("")}
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="bd-guide" class="btn-soft px-3 py-1.5 rounded-xl text-xs font-extrabold">${boardGuide ? "إخفاء النموذج الشفاف" : "إظهار النموذج الشفاف"}</button>
+                <button id="bd-clr" class="btn-soft px-3 py-1.5 rounded-xl text-xs font-extrabold text-[#c8553d]">مسح السبورة</button>
+              </div>
+            </div>
+
+            <div class="relative rounded-2xl border-2 border-[#d9c9aa] overflow-hidden arabic-lines touch-none">
+              ${boardGuide ? `<div class="pointer-events-none select-none absolute inset-0 flex flex-col justify-around items-center text-3xl sm:text-4xl font-black text-[#0b4a4d]/15">
+                <span>نَحْنُ نَذْهَبُ إِلَى الْمَدْرَسَةِ صَبَاحًا</span>
+                <span>نَحْنُ نَذْهَبُ إِلَى الْمَدْرَسَةِ صَبَاحًا</span>
+              </div>` : ""}
+              <canvas id="draw-cv" class="w-full h-[270px] sm:h-[300px] block relative z-10 cursor-crosshair"></canvas>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const cv = document.getElementById("draw-cv");
+      const rect = cv.getBoundingClientRect();
+      cv.width = rect.width * 2;
+      cv.height = rect.height * 2;
+      const ctx = cv.getContext("2d");
+      ctx.scale(2, 2);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      let drawing = false;
+      function pos(e) {
+        const r = cv.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+      }
+      function start(e) { e.preventDefault(); drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }
+      function move(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = pos(e);
+        ctx.strokeStyle = boardColor;
+        ctx.lineWidth = 4.5;
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+      function end() { drawing = false; }
+      cv.addEventListener("mousedown", start);
+      cv.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", end);
+      cv.addEventListener("touchstart", start, { passive: false });
+      cv.addEventListener("touchmove", move, { passive: false });
+      cv.addEventListener("touchend", end);
+
+      document.getElementById("bd-clr").onclick = () => { sfxTap(); ctx.clearRect(0, 0, cv.width, cv.height); };
+      document.getElementById("bd-guide").onclick = () => { sfxTap(); boardGuide = !boardGuide; renderBoard(); };
+      app.querySelectorAll(".ink-dot").forEach(b => b.onclick = () => { sfxTap(); boardColor = b.dataset.c; renderBoard(); });
+    }
+
+    function renderBadges() {
+      app.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-5 anim-in">
+          <div class="paper-card rounded-3xl p-6 sm:p-8 text-center">
+            <div class="text-4xl mb-1">🏅</div>
+            <h1 class="text-2xl sm:text-3xl font-black text-[#0b4a4d]">لوحة أوسمة ${esc(state.name)}</h1>
+            <p class="text-sm font-bold text-[#526869] mt-1">اجمعي الفوانيس الذهبية لفتح كل الأوسمة الـ ٨!</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mt-6">
+              ${BADGES.map(b => {
+                const ok = b.check(state);
+                return `
+                  <div class="rounded-2xl p-4 border-2 flex flex-col items-center gap-1.5 ${ok ? "bg-[#fcf8ec] border-[#e0a532] shadow-sm" : "bg-[#f6f1e6] border-dashed border-[#d9cbb2] opacity-60"}">
+                    <div class="text-4xl ${ok ? "" : "grayscale opacity-40"}">${b.icon}</div>
+                    <div class="font-black text-sm text-[#1e2d2e]">${esc(b.name)}</div>
+                    <div class="text-xs font-bold ${ok ? "text-[#15803d]" : "text-[#6c7d7e]"} leading-snug">${ok ? "✓ مفتوح" : esc(b.req)}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHelper(h) {
+      if (h === "madd") {
+        return `<div class="rounded-2xl bg-[#fcf4df] border border-[#e8d196] px-4 py-2 text-xs sm:text-sm font-extrabold text-[#734d05] flex flex-wrap justify-center gap-2">
+          <span>مد بالألف: قبله فتحة (ـَ ا)</span> • <span>مد بالياء: قبله كسرة (ـِ ي)</span> • <span>مد بالواو: قبله ضمة (ـُ و)</span>
+        </div>`;
+      }
+      if (h === "ishara") {
+        return `<div class="rounded-2xl bg-[#eaf3f8] border border-[#c5dfee] px-4 py-2 text-xs sm:text-sm font-extrabold text-[#1c4b66] flex flex-wrap justify-center gap-2">
+          <span><b>هذا:</b> مفرد مذكر</span> • <span><b>هذه:</b> مفرد مؤنث أو جمع غير عاقل</span> • <span><b>هؤلاء:</b> جمع عاقل</span>
+        </div>`;
+      }
+      if (h === "syllable") {
+        return `<div class="rounded-2xl bg-[#eaf4ee] border border-[#c2dfc9] px-4 py-2 text-xs sm:text-sm font-extrabold text-[#234d33] flex flex-wrap justify-center gap-2">
+          <span>الساكن مع اللي قبله</span> • <span>المد مع الممدود</span> • <span>الحرف المتحرك وحده</span>
+        </div>`;
+      }
+      return "";
+    }
+
+    function renderPlay() {
+      const q = session.questions[session.idx];
+      const total = session.questions.length;
+      const pct = Math.round(((session.idx + (session.answered ? 1 : 0)) / total) * 100);
+      const helper = session.mode === "level" && session.unit && session.unit.helper;
+
+      let inner = "";
+
+      if (q.type === "mcq") {
+        inner = `
+          ${q.icon ? `<div class="text-6xl my-2">${q.icon}</div>` : ""}
+          ${q.word ? `<div class="font-arabic-lg font-black text-[#0b4a4d] bg-[#f4efe2] border border-[#e3d5ba] rounded-2xl px-5 py-3 my-2 inline-block min-w-[200px]">${esc(q.word)}</div>` : ""}
+          <div class="grid ${q.options.length === 2 ? "grid-cols-2 max-w-md" : "grid-cols-1 sm:grid-cols-2 max-w-lg"} gap-3 mx-auto mt-5">
+            ${q.options.map(opt => {
+              let cls = "choice-tile";
+              if (session.answered) {
+                if (opt === q.answer) cls += " ok";
+                else if (session.lastPick === opt) cls += " no";
+                else cls += " dim";
+              }
+              return `<button class="mcq-b ${cls} rounded-2xl px-4 py-4 font-black text-lg sm:text-xl" data-v="${esc(opt)}" ${session.answered ? "disabled" : ""}>${esc(opt)}</button>`;
+            }).join("")}
+          </div>
+        `;
+      } else if (q.type === "tf") {
+        inner = `
+          <div class="font-arabic-lg font-black text-[#0b4a4d] bg-[#fcf8ec] border border-[#e9d5a0] rounded-2xl px-5 py-4 my-2">${esc(q.word)}</div>
+          <div class="grid grid-cols-2 gap-3.5 max-w-md mx-auto mt-5">
+            <button class="tf-b choice-tile rounded-2xl py-5 flex flex-col items-center gap-1 ${session.answered ? (q.answer === true ? "ok" : session.lastPick === true ? "no" : "dim") : ""}" data-v="true" ${session.answered ? "disabled" : ""}>
+              <span class="text-3xl font-black text-[#15803d]">√</span>
+              <span class="font-black text-lg">صح</span>
+            </button>
+            <button class="tf-b choice-tile rounded-2xl py-5 flex flex-col items-center gap-1 ${session.answered ? (q.answer === false ? "ok" : session.lastPick === false ? "no" : "dim") : ""}" data-v="false" ${session.answered ? "disabled" : ""}>
+              <span class="text-3xl font-black text-[#be123c]">×</span>
+              <span class="font-black text-lg">خطأ</span>
+            </button>
+          </div>
+        `;
+      } else if (q.type === "spell") {
+        const letters = Array.from(q.answer);
+        const built = session.chosen.map(t => t.ch).join("");
+        inner = `
+          ${q.icon ? `<div class="text-7xl my-2">${q.icon}</div>` : ""}
+          <div class="flex flex-wrap justify-center gap-2 my-4">
+            ${letters.map((_, i) => {
+              const t = session.chosen[i];
+              return `<button class="sp-slot w-[52px] h-14 min-w-[50px] rounded-2xl text-2xl font-black border-2 transition cursor-pointer ${t ? (session.answered ? "border-[#15803d] bg-[#edf9f0] text-[#14532d]" : "border-[#116b6e] bg-[#e6f4f3] text-[#0b4a4d]") : "border-dashed border-[#c9b99c] bg-[#faf6ee]"}" data-i="${i}" ${session.answered || !t ? "disabled" : ""}>${t ? esc(t.ch) : ""}</button>`;
+            }).join("")}
+          </div>
+          <div class="flex flex-wrap justify-center gap-2 max-w-md mx-auto">
+            ${session.tiles.map(t => `
+              <button class="sp-tile token-chip ${t.used ? "used" : ""} w-[52px] h-[52px] min-w-[48px] min-h-[48px] rounded-2xl text-2xl font-black" data-id="${t.id}" ${session.answered ? "disabled" : ""}>${esc(t.ch)}</button>
+            `).join("")}
+          </div>
+          <div class="flex flex-wrap justify-center gap-2 mt-5">
+            ${!session.answered ? `
+              <button id="sp-clr" class="btn-soft px-4 py-2 rounded-xl text-xs font-extrabold">↩ مسح</button>
+              ${session.mode !== "exam" && q.hint ? `<button id="sp-hint" class="btn-soft px-4 py-2 rounded-xl text-xs font-extrabold text-[#9c6f18]">💡 تلميح</button>` : ""}
+              <button id="sp-chk" class="btn-primary-oasis px-7 py-2.5 rounded-2xl font-black text-base" ${built.length === 0 ? "disabled" : ""}>تحقّق ✓</button>
+            ` : ""}
+          </div>
+          ${session.hintOn && !session.answered ? `<div class="mt-3 text-sm font-bold text-[#8a5d08] bg-[#fcf4df] border border-[#e9d29a] rounded-xl px-3 py-2 inline-block">💡 ${esc(q.hint)}</div>` : ""}
+        `;
+      } else if (q.type === "order") {
+        inner = `
+          <div class="min-h-[70px] rounded-2xl bg-[#faf6ee] border-2 border-dashed border-[#cfc0a3] p-3 flex flex-wrap justify-center items-center gap-2 my-3">
+            ${session.chosen.length === 0 ? `<span class="text-sm font-bold text-[#95886f]">اضغطي على الكلمات بالترتيب الصحيح...</span>` :
+              session.chosen.map((t, i) => `<button class="or-slot px-4 py-2 rounded-2xl font-black text-lg border-2 cursor-pointer ${session.answered ? "bg-[#edf9f0] border-[#15803d] text-[#14532d]" : "bg-[#e6f4f3] border-[#116b6e] text-[#0b4a4d]"}" data-i="${i}" ${session.answered ? "disabled" : ""}>${esc(t.tok)}</button>`).join("")}
+          </div>
+          <div class="flex flex-wrap justify-center gap-2.5 mt-3">
+            ${session.tiles.map(t => `<button class="or-tile token-chip ${t.used ? "used" : ""} px-4 py-2.5 rounded-2xl font-black text-lg" data-id="${t.id}" ${session.answered ? "disabled" : ""}>${esc(t.tok)}</button>`).join("")}
+          </div>
+          <div class="flex justify-center gap-2 mt-5">
+            ${!session.answered ? `
+              <button id="or-clr" class="btn-soft px-4 py-2 rounded-xl text-xs font-extrabold">↩ مسح</button>
+              <button id="or-chk" class="btn-primary-oasis px-7 py-2.5 rounded-2xl font-black text-base" ${session.chosen.length === 0 ? "disabled" : ""}>تحقّق من الجملة ✓</button>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      const fb = session.feedback ? `
+        <div class="mt-5 rounded-2xl p-4 border-2 flex flex-col sm:flex-row items-center justify-between gap-3 anim-in ${session.feedback.ok ? "bg-[#edf9f0] border-[#86efac]" : "bg-[#fff1f2] border-[#fda4af]"}">
+          <div class="text-right w-full">
+            <div class="font-black text-base sm:text-lg ${session.feedback.ok ? "text-[#14532d]" : "text-[#881337]"}">${esc(session.feedback.title)}</div>
+            ${session.feedback.text ? `<div class="text-sm font-bold ${session.feedback.ok ? "text-[#166534]" : "text-[#9f1239]"} mt-0.5">${esc(session.feedback.text)}</div>` : ""}
+          </div>
+          ${session.answered
+            ? `<button id="q-next" class="btn-primary-oasis shrink-0 w-full sm:w-auto px-7 py-3 rounded-2xl font-black text-base">${session.idx < total - 1 ? "التالي ◀" : "عرض النتيجة 🎉"}</button>`
+            : `<button id="q-retry" class="shrink-0 w-full sm:w-auto px-6 py-2.5 rounded-2xl font-black text-sm text-white bg-[#c8553d] cursor-pointer">أعد المحاولة</button>`
+          }
+        </div>
+      ` : "";
+
+      app.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-4">
+          <div class="flex items-center gap-3">
+            <button id="q-exit" class="btn-soft w-10 h-10 rounded-xl font-black shrink-0">✕</button>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between text-xs font-extrabold mb-1 text-[#0b4a4d]">
+                <span class="truncate">${esc(session.title)}</span>
+                <span class="shrink-0 tabular-nums">
+                  ${session.mode === "exam" && session.timer > 0 ? `<span id="ex-timer" class="bg-[#fbece8] text-[#c8553d] px-2 py-0.5 rounded-full ml-1.5">${fmtTime(session.timer)}</span>` : ""}
+                  ${session.idx + 1} / ${total}
+                </span>
+              </div>
+              <div class="h-3 bg-white border border-[#dfd3bc] rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300" style="width:${Math.max(4, pct)}%; background:${session.accent};"></div>
+              </div>
+            </div>
+          </div>
+
+          ${helper ? renderHelper(helper) : ""}
+
+          <section id="q-wrap" class="paper-card rounded-3xl p-5 sm:p-7 text-center anim-in">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-black px-3 py-1 rounded-full bg-[#f4efe2] text-[#526869]">سؤال ${session.idx + 1}</span>
+              <button id="q-say" class="btn-soft px-3 py-1 rounded-full text-xs font-extrabold">🔊 اسمعي</button>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#3c5455] mb-1">${esc(q.prompt)}</h2>
+            ${inner}
+            ${fb}
+          </section>
+        </div>
+      `;
+
+      document.getElementById("q-exit").onclick = () => { sfxTap(); stopTimer(); tab = "home"; render(); };
+      document.getElementById("q-say").onclick = () => speakAr(q.speakText || `${q.prompt} ${q.word || ""}`, 0.82, true);
+      const nb = document.getElementById("q-next"); if (nb) nb.onclick = nextQ;
+      const rb = document.getElementById("q-retry"); if (rb) rb.onclick = () => {
+        sfxTap();
+        session.feedback = null;
+        if (q.type === "spell" || q.type === "order") {
+          session.chosen = [];
+          session.tiles.forEach(t => t.used = false);
+        }
+        render();
+      };
+
+      app.querySelectorAll(".mcq-b").forEach(b => b.onclick = () => {
+        session.lastPick = b.dataset.v;
+        submitAnswer(b.dataset.v === q.answer, b.dataset.v);
+      });
+      app.querySelectorAll(".tf-b").forEach(b => b.onclick = () => {
+        const v = b.dataset.v === "true";
+        session.lastPick = v;
+        submitAnswer(v === q.answer, v ? "صح √" : "خطأ ×");
+      });
+      app.querySelectorAll(".sp-tile").forEach(b => b.onclick = () => {
+        if (session.chosen.length >= Array.from(q.answer).length) return;
+        sfxTap();
+        const t = session.tiles.find(x => x.id === Number(b.dataset.id));
+        if (t && !t.used) { t.used = true; session.chosen.push(t); render(); }
+      });
+      app.querySelectorAll(".sp-slot").forEach(b => b.onclick = () => {
+        sfxTap();
+        const i = Number(b.dataset.i);
+        if (session.chosen[i]) { session.chosen[i].used = false; session.chosen.splice(i, 1); render(); }
+      });
+      const sc = document.getElementById("sp-clr"); if (sc) sc.onclick = () => { sfxTap(); session.chosen = []; session.tiles.forEach(t => t.used = false); render(); };
+      const sh = document.getElementById("sp-hint"); if (sh) sh.onclick = () => { sfxTap(); session.hintOn = true; render(); };
+      const sk = document.getElementById("sp-chk"); if (sk) sk.onclick = () => {
+        const txt = session.chosen.map(t => t.ch).join("");
+        submitAnswer(txt === q.answer, txt);
+      };
+
+      app.querySelectorAll(".or-tile").forEach(b => b.onclick = () => {
+        sfxTap();
+        const t = session.tiles.find(x => x.id === Number(b.dataset.id));
+        if (t && !t.used) { t.used = true; session.chosen.push(t); render(); }
+      });
+      app.querySelectorAll(".or-slot").forEach(b => b.onclick = () => {
+        sfxTap();
+        const i = Number(b.dataset.i);
+        if (session.chosen[i]) { session.chosen[i].used = false; session.chosen.splice(i, 1); render(); }
+      });
+      const oc = document.getElementById("or-clr"); if (oc) oc.onclick = () => { sfxTap(); session.chosen = []; session.tiles.forEach(t => t.used = false); render(); };
+      const ok = document.getElementById("or-chk"); if (ok) ok.onclick = () => {
+        const strip = s => s.replace(/[\u064B-\u0652]/g, "").trim();
+        const got = session.chosen.map(t => t.tok).join(" ");
+        submitAnswer(strip(got) === strip(q.answerTokens.join(" ")), got);
+      };
+    }
+
+    function renderSummary() {
+      const { total, correct, pct, earned } = session.summary;
+      const isExam = session.mode === "exam";
+      let next = null;
+      if (session.mode === "level") {
+        const ui = UNITS.indexOf(session.unit);
+        const li = session.unit.levels.indexOf(session.level);
+        if (li < session.unit.levels.length - 1) next = { u: session.unit, l: session.unit.levels[li + 1] };
+        else if (ui < UNITS.length - 1) next = { u: UNITS[ui + 1], l: UNITS[ui + 1].levels[0] };
+      }
+
+      app.innerHTML = `
+        <div class="max-w-xl mx-auto space-y-5 anim-in">
+          <div class="paper-card rounded-3xl p-7 text-center">
+            <div class="text-5xl mb-2">${pct >= 90 ? "🏆" : pct >= 65 ? "🪔" : "🌿"}</div>
+            <h1 class="text-2xl sm:text-3xl font-black text-[#0b4a4d]">
+              ${pct >= 90 ? `مبدعة يا ${esc(state.name)}!` : pct >= 65 ? `أحسنتِ يا ${esc(state.name)}!` : `محاولة رائعة يا ${esc(state.name)}!`}
+            </h1>
+            <p class="text-sm font-bold text-[#526869] mt-1">${esc(session.title)}</p>
+            ${session.mode === "level" ? `<div class="flex justify-center gap-2 my-5">${renderLanterns(earned, "text-5xl")}</div>` :
+              `<div class="my-5 inline-flex items-center gap-2 bg-[#fcf4df] border-2 border-[#e0a532] px-6 py-2.5 rounded-full">
+                <span class="text-3xl font-black text-[#8a5d08]">${pct}%</span><span class="text-sm font-extrabold text-[#a87b23]">النتيجة</span>
+              </div>`}
+            <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto mb-6">
+              <div class="rounded-2xl bg-[#edf9f0] border border-[#bbf7d0] p-3">
+                <div class="text-2xl font-black text-[#15803d]">${correct} / ${total}</div>
+                <div class="text-xs font-extrabold text-[#166534]">من أول محاولة</div>
+              </div>
+              <div class="rounded-2xl bg-[#fcf4df] border border-[#fde68a] p-3">
+                <div class="text-2xl font-black text-[#9c6f18]">${pct}%</div>
+                <div class="text-xs font-extrabold text-[#8a5d08]">نسبة الإتقان</div>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center gap-2.5">
+              <button id="s-home" class="btn-soft px-5 py-3 rounded-2xl font-extrabold">🗺️ خريطة الدروس</button>
+              <button id="s-again" class="btn-gold px-5 py-3 rounded-2xl font-black">🔄 إعادة المستوى</button>
+              ${next ? `<button id="s-next" class="btn-primary-oasis px-5 py-3 rounded-2xl font-black">المستوى التالي ◀</button>` : ""}
+            </div>
+          </div>
+
+          ${isExam && session.results.some(r => !r.ok) ? `
+            <div class="paper-card rounded-3xl p-5 space-y-3">
+              <h2 class="text-lg font-black text-[#c8553d]">📝 مراجعة الأسئلة التي أخطأتِ فيها</h2>
+              ${session.results.filter(r => !r.ok).map(r => `
+                <div class="rounded-2xl bg-[#fff1f2] border border-[#fecdd3] p-3.5 text-sm">
+                  <div class="font-black text-[#1e2d2e]">${esc(r.q.word || r.q.prompt)}</div>
+                  <div class="font-bold text-[#be123c] mt-1">إجابتك: ${esc(r.userTxt || "—")}</div>
+                  <div class="font-bold text-[#15803d]">الصحيح: ${esc(Array.isArray(r.q.answerTokens) ? r.q.answerTokens.join(" ") : (r.q.answer === true ? "صح √" : r.q.answer === false ? "خطأ ×" : r.q.answer))}</div>
+                  ${r.q.explain ? `<div class="text-xs font-semibold text-[#526869] mt-1">${esc(r.q.explain)}</div>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </div>
+      `;
+      document.getElementById("s-home").onclick = () => { sfxTap(); tab = "home"; render(); };
+      document.getElementById("s-again").onclick = () => {
+        if (session.mode === "level") startLevel(session.unit.id, session.level.id);
+        else if (session.mode === "exam") openExamModal();
+        else if (state.mistakes.length) startMistakes();
+        else { tab = "home"; render(); }
+      };
+      const sn = document.getElementById("s-next");
+      if (sn && next) sn.onclick = () => startLevel(next.u.id, next.l.id);
+    }
+
+    function render() {
+      saveState();
+      updateNavActive();
+      if (tab === "home") renderHome();
+      else if (tab === "library") renderLibrary();
+      else if (tab === "board") renderBoard();
+      else if (tab === "badges") renderBadges();
+      else if (tab === "play") renderPlay();
+      else if (tab === "summary") renderSummary();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    // Header & Nav Bindings
+    document.getElementById("hdr-home").onclick = () => { sfxTap(); stopTimer(); tab = "home"; render(); };
+    document.querySelectorAll(".nav-pill[data-tab]").forEach(b => {
+      b.onclick = () => { sfxTap(); stopTimer(); tab = b.dataset.tab; render(); };
+    });
+    document.getElementById("nav-exam-btn").onclick = openExamModal;
+    document.getElementById("btn-voice").onclick = () => {
+      voiceOn = !voiceOn;
+      document.getElementById("btn-voice").textContent = voiceOn ? "🔊" : "🔇";
+      if (voiceOn) speakAr("القراءة الصوتية مفعّلة", 0.9, true);
+    };
+    document.getElementById("btn-sfx").onclick = () => {
+      sfxOn = !sfxOn;
+      document.getElementById("btn-sfx").textContent = sfxOn ? "🎶" : "🔕";
+      if (sfxOn) sfxGood();
+    };
+
+    render();
+  })();
+  </script>
+</body>
+</html>
